@@ -6,6 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a portfolio website for Rachel Weiss built with Astro 5.1.2, a static site generator. The site showcases design and art projects with a focus on performance and clean architecture.
 
+## Git Workflow
+
+- **Commit frequently** so every change is tracked. Commit after each finished change (each fix, feature or content update) without waiting to be asked, with a short descriptive message. Commit before starting a large or risky change, too.
+- Work and commit directly on `main`.
+- **"Publish" means push.** When the user says "publish" or "commit and publish", commit any outstanding changes, make sure they are on `main`, and push to `origin/main`. The site auto-deploys on every push to `main`, so no further confirmation is needed.
+- Do not push unless the user asks to publish or push.
+- Run `npm run build` before publishing, and don't push if it fails.
+
 ## Development Commands
 
 ```bash
@@ -55,11 +63,9 @@ Components in `/src/components/` are self-contained Astro components that:
 
 ## Deployment
 
-The site deploys to Fly.io via Docker:
+The site auto-deploys on every push to `main`:
 - Production URL: https://rachelweiss.me
-- Static assets served by Nginx
 - Build artifacts from `./dist` directory
-- Auto-scaling configured in `fly.toml`
 
 ## Key Files
 
