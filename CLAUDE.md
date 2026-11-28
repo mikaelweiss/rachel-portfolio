@@ -64,7 +64,7 @@ Components in `/src/components/` are self-contained Astro components that:
 ## Deployment
 
 The site is self-hosted on Rachel's own computer and auto-deploys on every push to `main`:
-- Production URL: https://rachelweiss.me
+- Production URL: https://rachelweiss.org
 - Build artifacts from `./dist` directory
 
 ## Key Files

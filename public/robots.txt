@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rachelweiss.me/sitemap-index.xml 
+Sitemap: https://rachelweiss.org/sitemap-index.xml 
