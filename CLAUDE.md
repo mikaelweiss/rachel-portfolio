@@ -36,8 +36,10 @@ Multi-page projects store pre-rendered page images in `/public/assets/work/[proj
 
 ### Page Structure
 - **File-based routing**: Pages in `/src/pages/` map directly to routes
-- **Dynamic routes**: Work pages use `[...slug].astro` for individual project pages
-- **Layout inheritance**: All pages extend `BaseLayout.astro` which handles common elements
+- **Current site (`/`)**: `src/pages/index.html` is a standalone single-file site (inline CSS/JS, hash routing such as `#work` and `#about`). Its photos are `public/rachel*.jpg`. It does not use the Astro components or content collections.
+- **Old site (`/v2`)**: The previous Astro site lives in `src/pages/v2/`. Its internal links must start with `/v2/`
+- **Dynamic routes**: Work pages use `v2/work/[...slug].astro` for individual project pages
+- **Layout inheritance**: All `.astro` pages extend `BaseLayout.astro` which handles common elements
 
 ### Component Architecture
 Components in `/src/components/` are self-contained Astro components that:

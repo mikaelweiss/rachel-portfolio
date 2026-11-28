@@ -1,15 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
-import CallToAction from '../components/CallToAction.astro';
-import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Grid from '../../components/Grid.astro';
+import Hero from '../../components/Hero.astro';
+import Icon from '../../components/Icon.astro';
+import PortfolioPreview from '../../components/PortfolioPreview.astro';
 
-import ContactCTA from '../components/ContactCTA.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
 
 const projects = (await getCollection('work'))
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
@@ -26,7 +26,7 @@ const projects = (await getCollection('work'))
 					align="start"
 				/>
 
-				<a href="/about" class="portrait-link">
+				<a href="/v2/about/" class="portrait-link">
 					<img
 						alt="Rachel Weiss smiling in a casual professional outfit"
 						width="480"
@@ -57,7 +57,7 @@ const projects = (await getCollection('work'))
 				</div>
 
 				<div class="cta">
-					<CallToAction href="/portfolio/">
+					<CallToAction href="/v2/portfolio/">
 						View All
 						<Icon icon="arrow-right" size="1.2em" />
 					</CallToAction>

@@ -1,13 +1,13 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
 
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 
-import ContactCTA from '../../components/ContactCTA.astro';
-import Hero from '../../components/Hero.astro';
-import Icon from '../../components/Icon.astro';
-import Pill from '../../components/Pill.astro';
-import PageGallery from '../../components/PageGallery.astro';
+import ContactCTA from '../../../components/ContactCTA.astro';
+import Hero from '../../../components/Hero.astro';
+import Icon from '../../../components/Icon.astro';
+import Pill from '../../../components/Pill.astro';
+import PageGallery from '../../../components/PageGallery.astro';
 import { render } from 'astro:content';
 
 interface Props {
@@ -31,7 +31,7 @@ const { Content } = await render(entry);
 		<div class="stack gap-4">
 			<header>
 				<div class="wrapper stack gap-2">
-					<a class="back-link" id="back-link" href="/"><Icon icon="arrow-left" /> <span id="back-label">Home</span></a>
+					<a class="back-link" id="back-link" href="/v2/"><Icon icon="arrow-left" /> <span id="back-label">Home</span></a>
 					<Hero title={entry.data.title} align="start">
 						<div class="details">
 							<div class="tags">
@@ -70,8 +70,8 @@ const { Content } = await render(entry);
 	const link = document.getElementById('back-link') as HTMLAnchorElement;
 	const label = document.getElementById('back-label')!;
 	const referrer = document.referrer;
-	if (referrer && new URL(referrer).pathname.startsWith('/portfolio')) {
-		link.href = '/portfolio/';
+	if (referrer && new URL(referrer).pathname.startsWith('/v2/portfolio')) {
+		link.href = '/v2/portfolio/';
 		label.textContent = 'Portfolio';
 	}
 </script>
