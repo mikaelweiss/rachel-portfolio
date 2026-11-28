@@ -82,7 +82,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tag{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 .go{font-weight:500;font-size:16px;margin-top:4px}
-.go span{border-bottom:2px solid var(--o)}
+.go span{padding-bottom:2px;background:linear-gradient(90deg,var(--g1),var(--g2)) 0 100%/100% 2px no-repeat}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;background:var(--card)}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
@@ -91,7 +91,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .contact{background:var(--card);border-block:1px solid var(--line)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .links{display:grid;gap:10px}
-.links a,.links div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;flex-wrap:wrap}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;flex-wrap:wrap}
 .links small{color:var(--sub);font-family:"JetBrains Mono",monospace;font-size:12px}
 .draft{font-size:13px;color:var(--sub);margin-top:14px}
 footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
@@ -100,7 +100,7 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
 .fmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 @media(max-width:600px){.fmeta{align-items:flex-start;text-align:left}}
 /* case study */
-.back{display:inline-block;font-size:14px;margin-bottom:22px;text-decoration:none;border-bottom:2px solid var(--o)}
+.back{display:inline-block;font-size:14px;margin-bottom:22px;text-decoration:none;padding-bottom:2px;background:linear-gradient(90deg,var(--g1),var(--g2)) 0 100%/100% 2px no-repeat}
 .cs-title{font-size:clamp(34px,5vw,60px);letter-spacing:-.03em;line-height:1.02}
 .ov{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
 .ov dl{margin:0;display:grid;gap:14px}
@@ -108,11 +108,15 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
 .ov dd{margin:2px 0 0;font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:40px 0 8px;list-style:none;padding:0}
 .steps li{border-top:4px solid var(--line);padding-top:10px;font-family:"JetBrains Mono",monospace;font-size:13px}
-.steps li.on{border-top-color:var(--o)}
+.steps li.on{border-image:linear-gradient(90deg,var(--g1),var(--g2)) 1}
 .cs-sec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:34px 0;border-top:1px solid var(--line)}
 .cs-sec h3{font-size:24px}
-.note{border-left:4px solid var(--o);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;font-size:16px}
-.note b{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub);margin-bottom:4px}
+.note{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 20px 18px;margin:30px 0 20px;font-size:18px;line-height:1.5;rotate:-.5deg;box-shadow:0 6px 18px rgb(0 0 0/.07)}
+.note:nth-of-type(even){rotate:.5deg}
+.note:hover{rotate:0deg}
+.note b{position:absolute;top:-12px;left:16px;padding:2px 10px;border-radius:4px;background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on-o);font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px}
+.note.quiet,.note.quiet:hover{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;rotate:none;padding:12px 0 0;margin:24px 0 0;font-size:15px;color:var(--sub)}
+.note.quiet b{position:static;display:block;background:none;color:var(--sub);padding:0;margin-bottom:2px;font-weight:400}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub)}
@@ -135,7 +139,15 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 @media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about,.ct,.ov,.cs-sec{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps li{font-size:11px}}
 @media(max-width:600px){.legend{display:flex}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--sub)}.facts li{grid-template-columns:1fr;gap:2px}}
-@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+.fmeta .mono{font-size:5pt}
+.links .down{display:inline-block;font-style:normal}
+@media(max-width:600px){.bar{padding-block:8px;row-gap:0}.bar nav{order:3;width:100%;margin:0}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.note{transition:rotate .25s}
+.view.on .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.view.on .card:nth-child(2){animation-delay:.12s}.view.on .card:nth-child(3){animation-delay:.24s}
+.links .down{animation:nudge 1.4s ease-in-out infinite}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes nudge{50%{transform:translateY(5px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -145,6 +157,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Rachel Weiss, home"><canvas class="rwmark" data-h="34" aria-hidden="true"></canvas><span>Rachel Weiss</span></a>
     <nav aria-label="Main"><ul>
+      <li><a class="mono" href="#home">Home</a></li>
       <li><a class="mono" href="#work">Work</a></li>
       <li><a class="mono" href="#about">About</a></li>
       <li><a class="mono" href="#contact">Contact</a></li>
@@ -186,7 +199,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 
 <!-- WORK -->
 <section class="view" data-view="work"><div class="band"><div class="wrap">
-  <div class="sec-head"><h2>Work</h2><span class="label mono">Research · Design · Build</span></div>
+  <div class="sec-head"><h2><span class="xband">Work</span></h2><span class="label mono">Research · Design · Build</span></div>
   <p style="margin-bottom:28px">Each case study shows the problem, what I learned from real people, what I made and what changed.</p>
   <div class="cards" id="cards-work"></div>
 </div></div></section>
@@ -195,7 +208,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <section class="view" data-view="case-portfolio"><div class="band"><div class="wrap">
   <a class="back mono" href="#work">← All work</a>
   <p class="label mono">Course project · User testing class</p>
-  <h2 class="cs-title">Personal Portfolio</h2>
+  <h2 class="cs-title"><span class="xband">Personal Portfolio</span></h2>
   <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Designing a portfolio people can understand in&nbsp;seconds.</p>
   <img class="cs-hero" src="thumb-portfolio.jpg" alt="The finished portfolio homepage with Rachel Weiss set as a type specimen" loading="lazy">
   <div class="ov">
@@ -290,7 +303,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <div>
       <h3 style="margin-bottom:12px">The problem</h3>
       <p>My grandpa runs PonyTracker, software that helps horse owners, ranches and equine professionals manage horse care and the business side of their work, from medical records and farrier visits to boarding, scheduling and clients. He asked me to read <em>Don't Make Me Think</em> and apply its principles to the PonyTracker website. It was the project that made me fall in love with UX.</p>
-      <div class="note"><b>Principle I leaned on</b>A page should be self-evident: visitors shouldn't have to stop and think about where to click.</div>
+      <div class="note quiet"><b>Guiding principle</b>A page should be self-evident: visitors shouldn't have to stop and think about where to click.</div>
     </div>
   </div>
   <div class="cs-sec"><h3>01 · The audit</h3><div>
@@ -393,11 +406,11 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <div class="contact band"><div class="wrap ct">
   <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">I'm looking for UX design internships and junior roles. I'd love to hear from you.</p></div>
   <div class="links">
-    <a href="mailto:rach.mountains23@gmail.com"><span>Email</span><small>rach.mountains23@gmail.com</small></a>
-    <a href="https://www.behance.net/gallery/247141695/Beautiful-Minds"><span>Behance</span><small>View my work ↗</small></a>
-    <div><span>LinkedIn</span><small>link to add</small></div>
-    <div><span>Instagram</span><small>@livehappyrach</small></div>
-    <a href="#resume"><span>Resume</span><small>See below ↓</small></a>
+    <a class="email" href="mailto:rach.mountains23@gmail.com"><span>Email</span><small aria-live="polite">rach.mountains23@gmail.com</small></a>
+    <a href="#work"><span>Work</span><small>View my work →</small></a>
+    <a href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
+    <a href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
+    <a href="#resume"><span>Resume</span><small>See below <i class="down" aria-hidden="true">↓</i></small></a>
   </div>
 </div></div>
 <div class="band"><div class="wrap" id="resume">
@@ -413,10 +426,10 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <div class="contact band" id="contact-band"><div class="wrap ct">
   <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">Open to UX design internships and junior roles.</p></div>
   <div class="links">
-    <a href="mailto:rach.mountains23@gmail.com"><span>Email</span><small>rach.mountains23@gmail.com</small></a>
-    <a href="https://www.behance.net/gallery/247141695/Beautiful-Minds"><span>Behance</span><small>View my work ↗</small></a>
-    <div><span>LinkedIn</span><small>link to add</small></div>
-    <div><span>Instagram</span><small>@livehappyrach</small></div>
+    <a class="email" href="mailto:rach.mountains23@gmail.com"><span>Email</span><small aria-live="polite">rach.mountains23@gmail.com</small></a>
+    <a href="#work"><span>Work</span><small>View my work →</small></a>
+    <a href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
+    <a href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
   </div>
 </div></div>
 
@@ -486,12 +499,12 @@ function drawRwOne(cv){
 }
 function drawGlyphs(){document.querySelectorAll('canvas.glyph').forEach(drawGlyph);}
 function drawGlyph(cv){{if(!cv.offsetParent)return;const [c,W,H]=prep(cv);const t=cv.dataset.t;
-  c.fillStyle=css('--bg');c.fillRect(0,0,W,H);
+  const ink='#2A2622',sub='#75695E';c.fillStyle='#FAF7F2';c.fillRect(0,0,W,H);
   let fs=H*.74;c.font='700 '+fs+'px "Space Grotesk"';const cap=c.measureText('H').actualBoundingBoxAscent,xh=c.measureText('x').actualBoundingBoxAscent;
   const desc=c.measureText('p').actualBoundingBoxDescent,base=Math.round((H-(cap+desc))/2+cap),x=24;
   cv._band=[base-xh,base];c.fillStyle=grad(c,0,W);c.fillRect(0,base-xh,W*(cv._p??1),xh);
-  hline(c,base-cap,W,[2,5],1,css('--sub'));hline(c,base-xh,W,[6,5],1.2,css('--ink'));hline(c,base,W,[],1.6,css('--ink'));hline(c,base+desc,W,[2,5],1,css('--sub'));
-  c.fillStyle=css('--ink');c.textBaseline='alphabetic';c.fillText(t,x,base);inkOnBand(c,0,base-xh,W*(cv._p??1),xh,()=>c.fillText(t,x,base));}
+  hline(c,base-cap,W,[2,5],1,sub);hline(c,base-xh,W,[6,5],1.2,ink);hline(c,base,W,[],1.6,ink);hline(c,base+desc,W,[2,5],1,sub);
+  c.fillStyle=ink;c.textBaseline='alphabetic';c.fillText(t,x,base);}
 }
 function swipeCv(cv,draw,D=900){if(reduce||!ready||(cv._p??1)<1)return;cancelAnimationFrame(cv._a);cv._p=0;draw(cv);const t0=performance.now();const st=now=>{const t=Math.min(1,(now-t0)/D);cv._p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;draw(cv);if(t<1)cv._a=requestAnimationFrame(st);};cv._a=requestAnimationFrame(st);}
 let xbP=reduce?1:0,xbAnim=0;
@@ -505,6 +518,7 @@ if(bm){const host=location.hostname;
  else{const f=document.createElement('iframe');f.src=bm.dataset.src;f.title='Beautiful Minds ad campaign on Behance';f.loading='lazy';f.allowFullscreen=true;f.setAttribute('allow','clipboard-write');f.referrerPolicy='strict-origin-when-cross-origin';bm.appendChild(f);}}
 const views=[...document.querySelectorAll('.view')];
 const navA=[...document.querySelectorAll('nav a')];
+const toResume=()=>document.getElementById('resume').scrollIntoView({behavior:reduce?'auto':'smooth'});
 function route(){
  const h=(location.hash||'#home').slice(1);
  let v=h==='resume'?'contact':(views.find(s=>s.dataset.view===h)?h:'home');
@@ -512,15 +526,17 @@ function route(){
  const sect=v.startsWith('case-')?'work':v;
  navA.forEach(a=>a.getAttribute('href')==='#'+sect?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.getElementById('contact-band').style.display=(v==='contact')?'none':'';
- if(h==='resume'){document.getElementById('resume').scrollIntoView();}else{window.scrollTo(0,0);}
+ if(h==='resume'){requestAnimationFrame(toResume);}else{window.scrollTo(0,0);}
  const titles={home:'Rachel Weiss · UX Designer',work:'Work · Rachel Weiss',about:'About · Rachel Weiss',contact:'Contact and resume · Rachel Weiss'};
  document.title=titles[v]||(document.querySelector('[data-view="'+v+'"] h2')?.textContent+' · Rachel Weiss');
  requestAnimationFrame(drawAll);
  if(v==='home'&&ready&&typeof intro==='function'&&routed){intro();markSwipe();}
- if(v==='about'&&ready)requestAnimationFrame(()=>xbSwipe());
+ if(ready&&document.querySelector('.view.on .xband'))requestAnimationFrame(()=>xbSwipe());
  routed=true;
 }
 window.addEventListener('hashchange',route);
+document.querySelector('a[href="#resume"]').addEventListener('click',e=>{if(location.hash==='#resume'){e.preventDefault();toResume();}});
+document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',()=>{const s=a.querySelector('small'),addr=a.getAttribute('href').slice(7);const done=()=>{s.textContent='Email copied ✓';clearTimeout(a._t);a._t=setTimeout(()=>{s.textContent=addr;},2500);};const old=()=>{const t=document.createElement('textarea');t.value=addr;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok)done();};if(navigator.clipboard)navigator.clipboard.writeText(addr).then(done,old);else old();}));
 const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
 const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',drawAll);
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(a&&e.detail>0)a.blur();});
@@ -554,7 +570,7 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!ready)r
   else if(el.classList.contains('glyph'))swipeCv(el,drawGlyph);
   else swipeCv(el,drawRwOne,700);}
  bandHit.el=el||null;});
-Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('400 12px "JetBrains Mono"')]).then(()=>{ready=true;drawAll();intro();markSwipe();if((location.hash||'').slice(1)==='about')xbSwipe();}).catch(()=>{prog=1;markP=1;ready=true;drawAll();});
+Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('400 12px "JetBrains Mono"')]).then(()=>{ready=true;drawAll();intro();markSwipe();if(document.querySelector('.view.on .xband'))xbSwipe();}).catch(()=>{prog=1;markP=1;ready=true;drawAll();});
 }
 </script>
 </body>
