@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<script>try{var t=localStorage.getItem("rw-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rachel Weiss · UX Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,10 +14,9 @@
    PICTURE: "Rachel Weiss" set huge with real cap height, x-height, baseline and descender lines, the x-height filled with her orange gradient.
    COLOUR and TYPE: linen, ink, warm gray; tangerine to marigold gradient once per screen, solid #FF852F elsewhere. Space Grotesk + JetBrains Mono.
    LAYOUT: specimen hero full width, then work cards, about, contact; case studies open with a two-column overview. */
-:root{color-scheme:light dark;
---bg:light-dark(#FAF7F2,#1D1A17);--ink:light-dark(#2A2622,#F3EEE6);--sub:light-dark(#75695E,#B8AEA3);
---line:light-dark(#E4DDD3,#3A352F);--card:light-dark(#FFFFFF,#262220);--o:#FF852F;--g1:#FF6A2B;--g2:#FFA033;--on-o:#2A2622}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#FAF7F2;--ink:#2A2622;--sub:#6E6359;
+--line:#E4DDD3;--edge:#BDB2A5;--card:#FFFFFF;--o:#FF852F;--g1:#FF6A2B;--g2:#FFA033;--on-o:#2A2622}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -29,13 +28,9 @@ a{color:inherit}
 .skip:focus{left:12px}
 :focus-visible{outline:2px solid var(--o);outline-offset:4px;border-radius:6px}
 :focus:not(:focus-visible){outline:none}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--o) 13%,rgb(250 247 242 / .94));backdrop-filter:blur(6px);border-bottom:1px solid rgb(255 133 47 / .35)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
-.theme{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
-.theme:hover{background:var(--o);color:var(--on-o);border-color:var(--o)}
-.theme .dot{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:inset -4px -2px 0 0 var(--bg)}
-:root[data-theme=dark] .theme .dot{background:var(--o);box-shadow:none}
 .bar nav{margin-left:auto}
 .brand canvas{height:34px;width:auto}
 nav ul{display:flex;gap:clamp(12px,2.5vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -53,9 +48,9 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .hero{padding-top:clamp(28px,5vw,64px)}
 .spec{position:relative;width:100%;height:clamp(150px,22vw,300px)}
 .spec canvas{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:none;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px}
+.legend{display:none;gap:12px;flex-wrap:wrap;font-size:8px;color:#A89F95;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:22px;border-top:1.5px solid var(--ink)}
+.legend i{display:inline-block;width:16px;border-top:1px solid #CFC7BD}
 .intro{display:flex;justify-content:center;text-align:center;margin-top:clamp(28px,4.5vw,56px)}
 .intro .big{max-width:22ch;margin-inline:auto}
 .big{text-wrap:balance;font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
@@ -63,26 +58,23 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .mark{background-image:linear-gradient(90deg,var(--g1),var(--o));background-repeat:no-repeat;background-position:0 88%;background-size:100% 42%;padding:0 3px;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;font-size:16px}
-.btn.p{background:var(--o);color:var(--on-o)}
-.btn.s{border:1.5px solid var(--ink)}
+.btn.s{border:1.5px solid var(--ink);background:var(--card)}
+.btn{gap:8px;border:1.5px solid transparent;font-family:inherit;color:inherit;cursor:pointer}.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.p:hover{background:#000}
 .btn:hover{transform:translateY(-1px)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
-.card:hover{border-color:var(--sub)}
-.thumb{height:132px;position:relative}
-.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-block:1px solid var(--line);background:var(--bg)}
-.thumb canvas{position:absolute;inset:0;width:100%;height:100%}
+.card:hover{border-color:var(--ink);box-shadow:0 10px 28px rgb(42 38 34 / .12)}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-bottom:1px solid var(--edge);background:var(--bg)}
 .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:26px;line-height:1.1;letter-spacing:-.02em}
 .card .hook{margin:0;font-size:16px;line-height:1.5;color:var(--sub)}
 .card:hover .shot{filter:saturate(1.08)}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13px}
 .meta b{display:block;font-weight:500;color:var(--sub);font-family:"JetBrains Mono",monospace;font-size:12px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tag{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
-.go{font-weight:500;font-size:16px;margin-top:4px}
-.go span{padding-bottom:2px;background:linear-gradient(90deg,var(--g1),var(--g2)) 0 100%/100% 2px no-repeat}
+.tags{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:6px;color:var(--sub)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px}.tag+.tag::before{content:"·";margin:0 8px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;background:var(--card)}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
@@ -90,9 +82,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .facts li b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub);padding-top:3px}
 .contact{background:var(--card);border-block:1px solid var(--line)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.links{display:grid;gap:10px}
-.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;flex-wrap:wrap}
-.links small{color:var(--sub);font-family:"JetBrains Mono",monospace;font-size:12px}
+.links{display:grid;gap:12px}
 .draft{font-size:13px;color:var(--sub);margin-top:14px}
 footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
 .fbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:8px}
@@ -100,23 +90,22 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
 .fmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 @media(max-width:600px){.fmeta{align-items:flex-start;text-align:left}}
 /* case study */
-.back{display:inline-block;font-size:14px;margin-bottom:22px;text-decoration:none;padding-bottom:2px;background:linear-gradient(90deg,var(--g1),var(--g2)) 0 100%/100% 2px no-repeat}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:22px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-size:14px;text-decoration:none}
+.back:hover,.btn.s:hover{background:var(--ink);color:var(--bg)}
 .cs-title{font-size:clamp(34px,5vw,60px);letter-spacing:-.03em;line-height:1.02}
 .ov{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
 .ov dl{margin:0;display:grid;gap:14px}
-.ov dt{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--sub)}
-.ov dd{margin:2px 0 0;font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:40px 0 8px;list-style:none;padding:0}
-.steps li{border-top:4px solid var(--line);padding-top:10px;font-family:"JetBrains Mono",monospace;font-size:13px}
-.steps li.on{border-image:linear-gradient(90deg,var(--g1),var(--g2)) 1}
+.ov dt{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--sub)}
+.ov dd{margin:2px 0 0;font-size:19px}
+.steps{position:sticky;top:var(--head,65px);z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:32px 0 8px;list-style:none;padding:10px 0;background:var(--bg)}
+.steps button{width:100%;min-height:44px;padding:0 4px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:500 13px "JetBrains Mono",monospace;cursor:pointer}
+.steps button:hover,.steps button[aria-current]{background:var(--ink);color:var(--bg)}
+[id^=pp-]{scroll-margin-top:var(--head,65px)}
 .cs-sec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:34px 0;border-top:1px solid var(--line)}
-.cs-sec h3{font-size:24px}
-.note{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 20px 18px;margin:30px 0 20px;font-size:18px;line-height:1.5;rotate:-.5deg;box-shadow:0 6px 18px rgb(0 0 0/.07)}
-.note:nth-of-type(even){rotate:.5deg}
-.note:hover{rotate:0deg}
-.note b{position:absolute;top:-12px;left:16px;padding:2px 10px;border-radius:4px;background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on-o);font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px}
-.note.quiet,.note.quiet:hover{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;rotate:none;padding:12px 0 0;margin:24px 0 0;font-size:15px;color:var(--sub)}
-.note.quiet b{position:static;display:block;background:none;color:var(--sub);padding:0;margin-bottom:2px;font-weight:400}
+.cs-sec>h3{font-size:30px;align-self:start;position:sticky;top:calc(var(--head,65px) + 20px)}
+[data-view=case-portfolio] .cs-sec>h3{top:calc(var(--head,65px) + 80px)}
+.note{border-left:3px solid var(--edge);padding:2px 0 2px 18px;margin:22px 0;font-size:18px;line-height:1.5}
+.note b{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:4px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub)}
@@ -126,26 +115,36 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 .embed .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:28px;text-decoration:none}
 .embed .fb b{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
 .embed .fb span{border-bottom:2px solid var(--o);font-weight:500}
-.cs-hero{display:block;width:100%;border-radius:16px;border:1px solid var(--line);margin-top:28px}
-.cs-sec img.fig{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:8px 0 6px}
+.cs-hero{display:block;width:100%;border-radius:16px;border:1.5px solid var(--edge);margin-top:28px}
+.cs-sec img.fig{display:block;width:100%;padding:10px;background:var(--card);border-radius:14px;border:1.5px solid var(--edge);box-shadow:0 8px 22px rgb(42 38 34 / .10);margin:12px 0 8px}
 .cap{font-size:13px;color:var(--sub);font-family:"JetBrains Mono",monospace}
 .next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:18px;margin-top:20px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stats div{border-top:2px solid var(--ink);padding-top:10px}
 .stats b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1}
 .stats span{display:block;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--sub);margin-top:6px}
 .rules{padding-left:1.3em;margin:8px 0 0}.rules li{margin:6px 0}
 .duo{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:14px;align-items:start;margin:8px 0 16px}.duo figure{margin:0}
 @media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.about,.ct,.ov,.cs-sec{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps li{font-size:11px}}
+@media(max-width:760px){.about,.ct,.ov,.cs-sec{grid-template-columns:minmax(0,1fr)}.cs-sec>h3{position:static}}
 @media(max-width:600px){.legend{display:flex}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--sub)}.facts li{grid-template-columns:1fr;gap:2px}}
 .fmeta .mono{font-size:5pt}
-.links .down{display:inline-block;font-style:normal}
+.social{display:flex;gap:10px;flex-wrap:wrap}.social .btn{min-height:40px;font-size:14px;color:var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 8px;padding:10px;list-style:none;background:var(--card);border:1.5px solid var(--edge);border-radius:14px}
+.swatches li{display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:10px;border-radius:8px;font-weight:700;font-size:15px;line-height:1.15;color:var(--on-o)}
+.swatches small{font:400 10px/1.4 "JetBrains Mono",monospace;margin-top:6px;overflow-wrap:anywhere}
+.motion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.motion video{display:block;width:100%;aspect-ratio:512/800;object-fit:cover;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
+.links .btn{justify-content:space-between;min-height:58px;padding:0 22px;border-radius:14px;font-size:17px}
+.links small{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.8}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}.help div{border-top:2px solid var(--ink);padding-top:12px}.help h3{margin-bottom:8px}
+@media(max-width:600px){.links .btn.p{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-block:10px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches li{min-height:110px}.steps{gap:4px}.steps button{font-size:10px;padding:0}.cs-sec>h3{position:static}}
+.down{display:inline-block;font-style:normal}
 @media(max-width:600px){.bar{padding-block:8px;row-gap:0}.bar nav{order:3;width:100%;margin:0}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.note{transition:rotate .25s}
 .view.on .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
 .view.on .card:nth-child(2){animation-delay:.12s}.view.on .card:nth-child(3){animation-delay:.24s}
-.links .down{animation:nudge 1.4s ease-in-out infinite}}
+.down{animation:nudge 1.4s ease-in-out infinite}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes nudge{50%{transform:translateY(5px)}}
 </style>
@@ -158,12 +157,10 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <a class="brand" href="#home" aria-label="Rachel Weiss, home"><canvas class="rwmark" data-h="34" aria-hidden="true"></canvas><span>Rachel Weiss</span></a>
     <nav aria-label="Main"><ul>
       <li><a class="mono" href="#home">Home</a></li>
-      <li><a class="mono" href="#work">Work</a></li>
       <li><a class="mono" href="#about">About</a></li>
       <li><a class="mono" href="#contact">Contact</a></li>
     </ul></nav>
-    <button class="theme mono" id="themeBtn" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="tl">Dark mode</span></button>
-  </div>
+    </div>
 </header>
 
 <main id="main">
@@ -176,46 +173,26 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <div class="legend mono" aria-hidden="true"><span><i style="border-top-style:dotted"></i>cap height</span><span><i style="border-top-style:dashed"></i>x-height</span><span><i></i>baseline</span><span><i style="border-top-style:dotted"></i>descender</span></div>
     <div class="intro">
       <p class="big">Obsessed with letters, and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
-      <!-- Intro paragraph and buttons hidden for now:
-      <p>UX designer with a psychology background. I design things that are beautiful and true: experiences that help people connect, gather and get things done.</p>
-      <a class="btn p" href="#work">See my work</a> <a class="btn s" href="#contact">Get in touch</a>
-      -->
     </div>
   </div>
-  <div class="band"><div class="wrap about">
-    <img class="photo" src="rachel@2x.jpg" srcset="rachel.jpg 536w, rachel@2x.jpg 1072w" sizes="(max-width:760px) 90vw, 480px" width="1072" height="932" alt="Rachel Weiss smiling in front of a bright orange paint stroke">
-    <div>
-      <div class="sec-head" style="margin-bottom:18px"><h2>Hi, I’m Rach.</h2></div>
-      <p>What drives my design is curiosity about people—how they think, what they notice, and how they experience the world around them!</p>
-      <p>I care about the details: type, especially x-heights; color and the meaning behind it; and most of all, the people on the other side of the screen. My background in psychology helps me design with empathy, intention, and real people in mind.</p>
-      <a class="btn s" href="#about">More about me</a>
-    </div>
-  </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>Work</h2></div>
+  <div class="band" id="projects" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
+    <div class="sec-head"><h2>Work</h2><span class="label mono">Research · Design · Build</span></div>
     <div class="cards" id="cards-home"></div>
   </div></div>
 </section>
 
-<!-- WORK -->
-<section class="view" data-view="work"><div class="band"><div class="wrap">
-  <div class="sec-head"><h2><span class="xband">Work</span></h2><span class="label mono">Research · Design · Build</span></div>
-  <p style="margin-bottom:28px">Each case study shows the problem, what I learned from real people, what I made and what changed.</p>
-  <div class="cards" id="cards-work"></div>
-</div></div></section>
-
 <!-- CASE: PORTFOLIO -->
 <section class="view" data-view="case-portfolio"><div class="band"><div class="wrap">
-  <a class="back mono" href="#work">← All work</a>
+  <a class="back mono" href="#projects">← All projects</a>
   <p class="label mono">Course project · User testing class</p>
-  <h2 class="cs-title"><span class="xband">Personal Portfolio</span></h2>
+  <h2 class="cs-title">Personal Portfolio</h2>
   <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Designing a portfolio people can understand in&nbsp;seconds.</p>
-  <img class="cs-hero" src="thumb-portfolio.jpg" alt="The finished portfolio homepage with Rachel Weiss set as a type specimen" loading="lazy">
-  <div class="ov">
+  <img class="cs-hero" src="pp-desktop.jpg" alt="An early version of the portfolio homepage with Rachel Weiss set as a type specimen" loading="lazy">
+  <div class="ov" id="pp-define">
     <dl>
-      <div><dt>Role</dt><dd>UX designer, researcher and builder</dd></div>
+      <div><dt>Role</dt><dd>UX designer and researcher, building with Claude (AI)</dd></div>
       <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
-      <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude (Anthropic’s AI), HTML, CSS, JavaScript</dd></div>
       <div><dt>Participants</dt><dd>3 industry professionals, 5 friends and family</dd></div>
     </dl>
     <div>
@@ -224,11 +201,11 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
       <p><b>Project question:</b> How can I design a portfolio that clearly presents my work, skills and experience, and is easy for anyone to&nbsp;navigate?</p>
     </div>
   </div>
-  <ol class="steps" aria-label="Design process"><li class="on">Empathize</li><li class="on">Define</li><li class="on">Ideate</li><li class="on">Prototype</li><li>Test</li></ol>
-  <p class="label mono">Testing happens next, over the break</p>
+  <ol class="steps" aria-label="Design process, jump to a section"><li><button type="button" data-go="pp-research">Empathize</button></li><li><button type="button" data-go="pp-define">Define</button></li><li><button type="button" data-go="pp-brand">Ideate</button></li><li><button type="button" data-go="pp-build">Prototype</button></li><li><button type="button" data-go="pp-test">Test</button></li></ol>
+  <p class="label mono">Pick a step to jump to it. Testing happens next, over the break.</p>
 
-  <div class="cs-sec"><h3>01 · Research</h3><div>
-    <p>I read what hiring managers look for (including Nielsen Norman Group's survey of 200+) and studied <b>19 real portfolios</b>, from early career to design&nbsp;leaders.</p>
+  <div class="cs-sec" id="pp-research"><h3>01 · Research</h3><div>
+    <p>I read what hiring managers look for (including Nielsen Norman Group's survey of 200+ hiring managers) and studied <b>19 real portfolios</b>, from early career to design&nbsp;leaders.</p>
     <div class="stats">
       <div><b>6–8&nbsp;s</b><span>first scan of a portfolio</span></div>
       <div><b>55&nbsp;s</b><span>average full review</span></div>
@@ -238,31 +215,37 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <img class="fig" src="moodboard.jpg" alt="Moodboard of portfolio screenshots with handwritten orange notes" loading="lazy"><p class="cap">My moodboard, with notes on what caught my eye</p>
   </div></div>
 
-  <div class="cs-sec"><h3>02 · Brand</h3><div>
+  <div class="cs-sec" id="pp-brand"><h3>02 · Brand</h3><div>
     <p>I answered ten questions about who I am, then explored 20+ directions. My first-instinct line was "I design things that are <b>beautiful and true</b>." <b>Type Lab</b> won, because type is genuinely my&nbsp;thing.</p>
     <img class="fig" src="brand-directions.jpg" alt="Ten brand directions explored, from Field Journal to the chosen Type Lab" loading="lazy"><p class="cap">Ten of the 20+ directions I explored</p>
     <img class="fig" src="pp-wordmark.jpg" alt="Rachel Weiss wordmark with labeled cap height, x-height, baseline and descender lines and an orange gradient x-height band" loading="lazy"><p class="cap">My name as a type specimen, with lines measured from the font's real&nbsp;metrics</p>
-    <img class="fig" src="pp-orange.jpg" alt="Orange swatches from Indian Paintbrush red, crossed out, to the final tangerine-to-marigold gradient" loading="lazy"><p class="cap">Finding my orange</p>
+    <ul class="swatches" aria-label="Oranges I explored, ending with the final gradient">
+      <li style="background:#C2412D;color:#fff">Indian Paintbrush<small>#C2412D · too red</small></li>
+      <li style="background:#F26B1D">Wyoming Sunset<small>#F26B1D · “orange girl”</small></li>
+      <li style="background:#F59E6C">Soft Melon<small>#F59E6C · neutral round</small></li>
+      <li style="background:#FF7A2F">Tangerine + Marigold<small>#FF7A2F / #FF8C2E · brighter</small></li>
+      <li style="background:linear-gradient(90deg,#FF6A2B,#FFA033);outline:3px solid var(--ink);outline-offset:-3px">Final gradient ★<small>#FF6A2B → #FFA033</small></li>
+    </ul><p class="cap">Finding my orange</p>
     <div class="note"><b>Accessibility</b>Every text color passes WCAG AA. Orange is only ever a fill behind dark text, never text&nbsp;itself.</div>
   </div></div>
 
-  <div class="cs-sec"><h3>03 · Build</h3><div>
-    <p>I built the site by hand in HTML, CSS and JavaScript, with light and dark mode and a layout that works on&nbsp;phones.</p>
+  <div class="cs-sec" id="pp-build"><h3>03 · Build</h3><div>
+    <p>I made the design decisions and gave the feedback, and Claude, Anthropic’s AI, wrote the HTML, CSS and JavaScript with me. The layout works on desktops and phones.</p>
     <div class="duo">
       <figure><img class="fig" src="pp-phone.jpg" alt="Homepage on a phone with the name stacked on two lines" loading="lazy"><figcaption class="cap">Phone</figcaption></figure>
       <figure><img class="fig" src="pp-desktop.jpg" alt="Desktop homepage in light mode with the name specimen, headline and Hi I'm Rach section" loading="lazy"><figcaption class="cap">Desktop</figcaption></figure>
     </div>
-    <p>Building in code led to changes: a headline that sounds like me, three nav items (Work, About, Contact) and no one-word last lines. Runts are a type&nbsp;crime.</p>
+    <p>Seeing it in a real browser led to changes: a headline that sounds like me, simpler navigation and no single words stranded on a last line.</p>
   </div></div>
 
   <div class="cs-sec"><h3>04 · Critique</h3><div>
-    <p>Classmates said their eye didn't know where to go on my project cards. I added real thumbnails and gave each card one clear order: label, title, hook, tags,&nbsp;link.</p>
+    <p>Classmates said their eyes didn't know where to go on my project cards. I added real thumbnails and gave each card one clear order: label, title, hook, tags,&nbsp;link.</p>
     <img class="fig" src="pp-cards-before.jpg" alt="Before: text-heavy project cards with an Industry and Role grid" loading="lazy"><p class="cap">Before</p>
     <img class="fig" src="pp-cards-after.jpg" alt="After: project cards with a thumbnail, small label, large title, short hook, tags and link" loading="lazy"><p class="cap">After</p>
-    <p>I also added an orange swipe to the nav, built out every project page and fixed a stray border in dark&nbsp;mode.</p>
+    <p>I also added an orange swipe to the navigation, built out every project page and later simplified the site to a single light&nbsp;theme.</p>
   </div></div>
 
-  <div class="cs-sec"><h3>05 · Testing</h3><div>
+  <div class="cs-sec" id="pp-test"><h3>05 · Testing</h3><div>
     <div class="note"><b>Scenario</b>"You're a hiring manager looking for a UX design intern. Rachel just applied, and you have five minutes. Think out loud as you&nbsp;go."</div>
     <table class="stack">
       <thead><tr><th>Task</th><th>Result</th></tr></thead>
@@ -277,7 +260,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 
   <div class="cs-sec"><h3>06 · Takeaways</h3><div>
     <p><b>Know yourself first.</b> The brand clicked once I knew what felt like&nbsp;me.</p>
-    <p><b>Details build trust.</b> A misplaced line or a runt is noticed, even if no one can say&nbsp;why.</p>
+    <p><b>Details build trust.</b> A misplaced line or a stray word gets noticed, even if no one can say&nbsp;why.</p>
     <p><b>Other eyes catch what mine miss.</b> That's why real testing comes&nbsp;next.</p>
   </div></div>
   <p class="draft">In progress. Results will be added after testing.</p>
@@ -287,7 +270,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 
 <!-- CASE: GRANDPA -->
 <section class="view" data-view="case-grandpa"><div class="band"><div class="wrap">
-  <a class="back mono" href="#work">← All work</a>
+  <a class="back mono" href="#projects">← All projects</a>
   <p class="label mono">Real client · My first UX project</p>
   <h2 class="cs-title">User Experience for PonyTracker</h2>
   <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Making my grandpa's equine software website easier to use.</p>
@@ -317,17 +300,17 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     </tbody></table>
   </div></div>
   <div class="cs-sec"><h3>02 · The redesign</h3><div>
-    <p>I proposed a warmer hero built around why PonyTracker's customers do what they do: <b>"Because you care."</b> A system caring for your horses, clients, students, every part of your practice, and you.</p>
+    <p>I proposed a warmer hero built around why PonyTracker's customers do what they do: <b>“Because you care.”</b> It promises a system caring for your horses, clients, students, every part of your practice, and you.</p>
     <div class="note"><b>Design decisions</b>A magenta palette with one clear button color, and two obvious next steps: Learn more and Contact us.</div>
   </div></div>
-  <div class="cs-sec"><h3>03 · What I learned</h3><div><p>This was my first UX project. It taught me that small inconsistencies add up, and that the most important action on a page should also be the easiest to see.</p><div class="slot">Results: what my grandpa or his customers noticed afterward</div></div></div>
-  <p class="draft">Link to the full project and results to be added by Rachel.</p>
+  <div class="cs-sec"><h3>03 · What I learned</h3><div><p>This was my first UX project. It taught me that small inconsistencies add up, and that the most important action on a page should also be the easiest to see.</p></div></div>
+  
   <div class="next"><a class="back mono" href="#case-beautiful-minds">← Beautiful Minds</a><a class="back mono" href="#case-portfolio">Next: Personal Portfolio →</a></div>
 </div></div></section>
 
 <!-- CASE: BEAUTIFUL MINDS -->
 <section class="view" data-view="case-beautiful-minds"><div class="band"><div class="wrap">
-  <a class="back mono" href="#work">← All work</a>
+  <a class="back mono" href="#projects">← All projects</a>
   <p class="label mono">Ad campaign · Thrive Causemetics</p>
   <h2 class="cs-title">Beautiful Minds</h2>
   <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Beauty is… far more than how it's traditionally defined.</p>
@@ -342,42 +325,46 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <div>
       <h3 style="margin-bottom:12px">The idea</h3>
       <p>Created for Thrive Causemetics, "Beautiful Minds" expands the brand's messaging into a more conceptual and reflective space, challenging the industry's narrow focus on physical appearance. Expressive line work paired with vibrant three-dimensional forms shows the complexity and growth of the mind, reinforcing the deeper truth: beauty is not just seen, <b>it's felt and experienced.</b></p>
-      <p>Each ad invites pause and reflection. The goal is not just to communicate a message, but to create a new opportunity. An opportunity for a new narrative: that beauty is more thoughtful, more human and, ultimately, <b>limitless</b>.</p>
+      <p>Each ad invites pause and reflection. The goal is not just to communicate a message but to open the door to a new narrative: that beauty is more thoughtful, more human and, ultimately, <b>limitless</b>.</p>
     </div>
   </div>
   <div class="cs-sec"><h3>01 · The campaign</h3><div>
-    <img class="fig" src="bm-posters.jpg" alt="Three framed posters on a concrete wall reading Beauty, Is, Bigger, each a line-drawn face crowned with paint, fruit or flowers" loading="lazy">
+    <img class="fig" src="bm-posters.jpg" alt="Three framed posters on a concrete wall reading Beauty, Is, Bigger, each a line-drawn face with paint, fruit or flowers flowing from the mind" loading="lazy">
     <p class="cap">Beauty · Is · Bigger</p>
-    <img class="fig" src="bm-more-than-a-body.jpg" alt="Three lit posters in a subway reading More, Than, A Body, with faces crowned by books and origami, music instruments, and circuit boards" loading="lazy">
+    <img class="fig" src="bm-more-than-a-body.jpg" alt="Three lit posters in a subway reading More, Than, A Body, with books and origami, musical instruments, and circuit boards flowing from the faces" loading="lazy">
     <p class="cap">More · Than · A Body</p>
-    <p>Each poster pairs a calm line-drawn face with a crown of real objects: paint and brushes, fruit and herbs, flowers, books, instruments and circuit boards. Read together, each series becomes one sentence, and each face shows a different kind of beautiful mind.</p>
+    <p>Each poster shows the beauty and creativity coming out of the mind. A calm line-drawn face opens into real objects: paint and brushes, fruit and herbs, flowers, books, instruments and circuit boards. Read together, each series becomes one sentence, and each face shows a different kind of beautiful mind.</p>
   </div></div>
-  <div class="cs-sec"><h3>02 · Up close</h3><div>
+  <div class="cs-sec"><h3>02 · In motion</h3><div>
+    <div class="motion"><video src="bm-motion-flowers.mp4" muted loop playsinline preload="none" aria-label="Animation: flowers grow out of a line-drawn face"></video><video src="bm-motion-tech.mp4" muted loop playsinline preload="none" aria-label="Animation: circuit boards and drafting tools grow out of a line-drawn face"></video></div>
+    <p class="cap">The art grows out of the mind</p>
+  </div></div>
+  <div class="cs-sec"><h3>03 · Up close</h3><div>
     <img class="fig" src="bm-music.jpg" alt="Poster detail: a guitar, harmonicas, sheet music and notes flowing into a line-drawn face's hair" loading="lazy">
     <p class="cap">A musical mind</p>
     <img class="fig" src="bm-food.jpg" alt="Poster detail: sliced fruit, vegetables and herbs flowing into curly line-drawn hair" loading="lazy">
     <p class="cap">A nourished mind</p>
-    <img class="fig" src="bm-tech-flowers.jpg" alt="Two poster details: one face crowned with circuit boards and drafting tools, another with flowers, stones and a butterfly" loading="lazy">
+    <img class="fig" src="bm-tech-flowers.jpg" alt="Two poster details: circuit boards and drafting tools flowing from one face, and flowers, stones and a butterfly from another" loading="lazy">
     <p class="cap">A curious mind and a growing mind</p>
     <p>I photographed real objects and blended them into the line work, so the drawing seems to grow into the photography.</p>
   </div></div>
-  <div class="cs-sec"><h3>03 · In the world</h3><div>
+  <div class="cs-sec"><h3>04 · In the world</h3><div>
     <img class="fig" src="bm-field.jpg" alt="A person in a meadow holding up a Beauty is… poster in front of their face" loading="lazy">
     <p class="cap">Beauty is… poster</p>
-    <img class="fig" src="bm-sweatshirt.jpg" alt="Left: a person holding a Beauty is… poster by a window. Right: a white sweatshirt printed with the flower-crowned face and Beauty is…" loading="lazy">
+    <img class="fig" src="bm-sweatshirt.jpg" alt="Left: a person holding a Beauty is… poster by a window. Right: a white sweatshirt printed with the face blooming with flowers and Beauty is…" loading="lazy">
     <p class="cap">Posters and merch</p>
   </div></div>
-  <div class="cs-sec"><h3>04 · Social</h3><div>
+  <div class="cs-sec"><h3>05 · Social</h3><div>
     <img class="fig" src="bm-social.jpg" alt="Instagram posts for beautyis…thrive, including Minds &gt; mirrors and Not your face. Your mind" loading="lazy">
     <p class="cap">Instagram: beautyis…thrive</p>
     <p>On social, the campaign speaks in short, punchy lines: <b>Minds &gt; mirrors</b> and <b>Not your face. Your mind.</b></p>
   </div></div>
-  <div class="cs-sec"><h3>05 · Type and imagery</h3><div>
+  <div class="cs-sec"><h3>06 · Type and imagery</h3><div>
     <img class="fig" src="bm-type.jpg" alt="Type and imagery board: Commuter Sans and Montserrat specimens, black and white swatches, and photos of flowers, a circuit board, fruit and paintbrushes" loading="lazy">
     <p class="cap">Commuter Sans and Montserrat · black and white · collaged photography</p>
     <p>I kept the system simple so the imagery could carry the color: <b>Commuter Sans</b> for the wide, confident headlines and <b>Montserrat</b> for supporting text, on pure black and white. The photography (flowers, circuit boards, fruit and paint) stands for the many things a mind is made of: nature, technology, nourishment and creativity.</p>
   </div></div>
-  <div class="cs-sec"><h3>06 · On Behance</h3><div><div class="embed" id="bm-embed" data-src="https://www.behance.net/embed/project/247141695?ilo0=1" data-link="https://www.behance.net/gallery/247141695/Beautiful-Minds"></div></div></div>
+  <div class="cs-sec"><h3>07 · On Behance</h3><div><div class="embed" id="bm-embed" data-src="https://www.behance.net/embed/project/247141695?ilo0=1" data-link="https://www.behance.net/gallery/247141695/Beautiful-Minds"></div></div></div>
   <img class="cs-hero" src="bm-wall.jpg" alt="A woman walks past a wall of Beautiful Minds posters with the Thrive Causemetics logo" loading="lazy">
   <p style="text-align:center;margin:28px auto 0;font-size:20px;color:var(--sub)">Thank you for viewing!</p>
   <div class="next"><a class="back mono" href="#case-portfolio">← Personal Portfolio</a><a class="back mono" href="#case-grandpa">Next: PonyTracker →</a></div>
@@ -385,6 +372,13 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 
 <!-- ABOUT -->
 <section class="view" data-view="about"><div class="band"><div class="wrap about">
+  <img class="photo" src="rachel@2x.jpg" srcset="rachel.jpg 536w, rachel@2x.jpg 1072w" sizes="(max-width:760px) 90vw, 480px" width="1072" height="932" alt="Rachel Weiss smiling in front of a bright orange paint stroke">
+  <div>
+    <div class="sec-head" style="margin-bottom:18px"><h2>Hi, I’m Rach.</h2></div>
+    <p>What drives my design is curiosity about people—how they think, what they notice, and how they experience the world around them!</p>
+    <p>I care about the details: type, especially x-heights; color and the meaning behind it; and most of all, the people on the other side of the screen. My background in psychology helps me design with empathy, intention, and real people in mind.</p>
+  </div>
+</div></div><div class="band" style="padding-top:0"><div class="wrap about">
   <img class="photo" style="object-position:50% 45%" src="rachel-sunset-1200.jpg" srcset="rachel-sunset-700.jpg 700w, rachel-sunset-1200.jpg 1200w" sizes="(max-width:760px) 90vw, 480px" width="1200" height="1401" loading="lazy" alt="Rachel smiling at sunset in a mountain meadow, with pine trees and peaks behind her">
   <div>
     <div class="sec-head" style="margin-bottom:18px"><h2><span class="xband">About Rachel</span></h2></div>
@@ -404,64 +398,70 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <!-- CONTACT (with resume) -->
 <section class="view" data-view="contact">
 <div class="contact band"><div class="wrap ct">
-  <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">I'm looking for UX design internships and junior roles. I'd love to hear from you.</p></div>
+  <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">I'm looking for UX design internships and junior roles. I'd love to hear from you.</p>
+  <div class="btns"><a class="btn s" href="#resume">Résumé below <i class="down" aria-hidden="true">↓</i></a><a class="btn s" href="#projects">See my work →</a></div></div>
   <div class="links">
-    <a class="email" href="mailto:rach.mountains23@gmail.com"><span>Email</span><small aria-live="polite">rach.mountains23@gmail.com</small></a>
-    <a href="#work"><span>Work</span><small>View my work →</small></a>
-    <a href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
-    <a href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
-    <a href="#resume"><span>Resume</span><small>See below <i class="down" aria-hidden="true">↓</i></small></a>
+    <a class="btn p" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
+    <button class="btn s copy" type="button" data-copy="rach.mountains23@gmail.com"><span>Copy email address</span><small aria-live="polite">Copy</small></button>
+    <a class="btn s" href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
+    <a class="btn s" href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
+    <a class="btn s" href="Rachel-Weiss-Resume.pdf" target="_blank" rel="noopener noreferrer"><span>Résumé PDF</span><small>Open ↗</small></a>
+  </div>
+</div></div>
+<div class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="sec-head"><h2>How I can help</h2></div>
+  <div class="help">
+    <div><h3>Research</h3><p>User research and usability testing, with a psychology foundation.</p></div>
+    <div><h3>Design</h3><p>Wireframing, prototyping and visual design in Figma.</p></div>
+    <div><h3>Type and color</h3><p>Typography and color chosen for a reason.</p></div>
   </div>
 </div></div>
 <div class="band"><div class="wrap" id="resume">
-  <div class="sec-head"><h2>Resume</h2><span class="label mono">UX designer</span></div>
+  <div class="sec-head"><h2>Résumé</h2><a class="btn p" href="Rachel-Weiss-Resume.pdf" download>Download PDF ↓</a></div>
   <div class="cs-sec" style="border-top:0;padding-top:0"><h3>Focus</h3><div><p>UX design with a psychology foundation: research, usability testing, typography and visual design.</p></div></div>
   <div class="cs-sec"><h3>Education</h3><div><p>UX/UI and graphic design studies<br><span class="label">School and dates to add</span></p><p>Psychology studies, while playing college basketball in Oregon<br><span class="label">School and dates to add</span></p></div></div>
-  <div class="cs-sec"><h3>Projects</h3><div><p><a href="#case-beautiful-minds">Beautiful Minds</a> · ad campaign</p><p><a href="#case-grandpa">PonyTracker</a> · UX redesign of my grandpa's equine software website, using <em>Don't Make Me Think</em></p><p><a href="#case-portfolio">Personal Portfolio</a> · research, Figma, HTML, usability testing</p></div></div>
+  <div class="cs-sec"><h3>Projects</h3><div><p><a href="#case-beautiful-minds">Beautiful Minds</a> · ad campaign</p><p><a href="#case-grandpa">PonyTracker</a> · UX redesign of my grandpa's equine software website, using <em>Don't Make Me Think</em></p><p><a href="#case-portfolio">Personal Portfolio</a> · research, Figma, usability testing, built with Claude (AI)</p></div></div>
   <div class="cs-sec"><h3>Skills</h3><div><p>User research · Usability testing · Wireframing · Prototyping · Typography · Color · Visual design · Figma · HTML · CSS</p></div></div>
-  <div class="slot">Link to the PDF resume goes here</div>
   <p class="draft">Draft. Rachel to add schools, dates and experience.</p>
 </div></div></section>
 
 <div class="contact band" id="contact-band"><div class="wrap ct">
   <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">Open to UX design internships and junior roles.</p></div>
   <div class="links">
-    <a class="email" href="mailto:rach.mountains23@gmail.com"><span>Email</span><small aria-live="polite">rach.mountains23@gmail.com</small></a>
-    <a href="#work"><span>Work</span><small>View my work →</small></a>
-    <a href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
-    <a href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
+    <a class="btn p" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
+    <button class="btn s copy" type="button" data-copy="rach.mountains23@gmail.com"><span>Copy email address</span><small aria-live="polite">Copy</small></button>
+    <a class="btn s" href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
+    <a class="btn s" href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
+    <a class="btn s" href="Rachel-Weiss-Resume.pdf" target="_blank" rel="noopener noreferrer"><span>Résumé PDF</span><small>Open ↗</small></a>
   </div>
 </div></div>
 
 </main>
 
-<footer><div class="wrap fbar"><a class="flogo" href="#home" aria-label="Rachel Weiss, back to home"><canvas class="rwmark" data-h="56" aria-hidden="true"></canvas></a><div class="fmeta"><span>© 2026 Rachel Weiss</span><span class="mono">Set in Space Grotesk and JetBrains Mono</span></div></div></footer>
+<footer><div class="wrap fbar"><a class="flogo" href="#home" aria-label="Rachel Weiss, back to home"><canvas class="rwmark" data-h="56" aria-hidden="true"></canvas></a><nav class="social" aria-label="Find me"><a class="btn s" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer">Email ↗</a><a class="btn s" href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="btn s" href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav><div class="fmeta"><span>© 2026 Rachel Weiss</span><span class="mono">Set in Space Grotesk and JetBrains Mono</span></div></div></footer>
 
 <script>
 {
 const work=[
- {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],glyph:'Bm',cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces crowned with fruit and objects, pasted on a wall'},
- {id:'case-grandpa',kind:'Real client',title:'User Experience for PonyTracker',hook:'A UX audit and redesign for my grandpa\'s equine management software.',role:'UX/UI designer',tags:['UX audit','Visual design','Heuristics'],glyph:'Ux',img:'thumb-ponytracker.jpg',alt:'PonyTracker UX audit with annotated page and a magenta redesign'},
- {id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','HTML'],glyph:'Pp',img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}
+ {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces crowned with fruit and objects, pasted on a wall'},
+ {id:'case-grandpa',kind:'Real client',title:'User Experience for PonyTracker',hook:'A UX audit and redesign for my grandpa\'s equine management software.',role:'UX/UI designer',tags:['UX audit','Visual design','Heuristics'],img:'thumb-ponytracker.svg',alt:'PonyTracker redesign headline: Because you care'},
+ {id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','AI-assisted build'],img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=w=>`<a class="card" href="#${w.id}"><div class="thumb"><canvas class="glyph" data-t="${esc(w.glyph)}" aria-hidden="true"></canvas></div><img class="shot" src="${esc(w.img)}" alt="${esc(w.alt)}" loading="lazy"><div class="cbody"><span class="label mono">${esc(w.kind)} · ${esc(w.role)}</span><h3>${esc(w.title)}</h3><p class="hook">${esc(w.hook)}</p><div class="tags">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="go"><span>${esc(w.cta||'View case study')} →</span></span></div></a>`;
+const card=w=>`<a class="card" href="#${w.id}"><img class="shot" src="${esc(w.img)}" alt="${esc(w.alt)}" loading="lazy"><div class="cbody"><span class="label mono">${esc(w.kind)} · ${esc(w.role)}</span><h3>${esc(w.title)}</h3><p class="hook">${esc(w.hook)}</p><div class="tags">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="go">${esc(w.cta||'View case study')} →</span></div></a>`;
 document.getElementById('cards-home').innerHTML=work.map(card).join('');
-document.getElementById('cards-work').innerHTML=work.map(card).join('');
 
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color;};
 const grad=(c,x0,x1)=>{const g=c.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#FF6A2B');g.addColorStop(1,'#FFA033');return g;};
 function prep(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return [c,r.width,r.height];}
-const isDark=()=>getComputedStyle(document.documentElement).colorScheme.trim()==='dark';
-function inkOnBand(c,x0,y0,w,h,draw){if(!isDark()||w<=0)return;c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();c.fillStyle='#2A2622';draw();c.restore();}
 function hline(c,y,W,dash,w,col){c.beginPath();c.setLineDash(dash);c.lineWidth=w;c.strokeStyle=col;c.moveTo(0,Math.round(y)+.5);c.lineTo(W,Math.round(y)+.5);c.stroke();c.setLineDash([]);}
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let prog=reduce?1:0,ready=false,anim=0,routed=false;
 const markEl=document.querySelector('.big .mark');
 function drawSpec(){
  const cv=document.getElementById('spec');if(!cv||!cv.offsetParent)return;
- const box=cv.parentElement,W=box.clientWidth,wide=W>=600,gut=wide?118:0;
+ const box=cv.parentElement,W=box.clientWidth,wide=W>=600,gut=wide?64:0;
  const rows=wide?['Rachel Weiss']:['Rachel','Weiss'];
  const mc=document.createElement('canvas').getContext('2d');mc.font='700 200px "Space Grotesk"';
  const capR=mc.measureText('H').actualBoundingBoxAscent/200,descR=mc.measureText('g').actualBoundingBoxDescent/200;
@@ -470,17 +470,17 @@ function drawSpec(){
  const Hn=Math.round(padT+rows.length*rowH);
  if(Math.abs(box.clientHeight-Hn)>1)box.style.height=Hn+'px';
  const [c,,H]=prep(cv);c.clearRect(0,0,W,H);
- const ink=css('--ink'),sub=css('--sub');
+ const ink=css('--ink');
  c.font='700 '+fs+'px "Space Grotesk"';
  const cap=c.measureText('H').actualBoundingBoxAscent,xh=c.measureText('x').actualBoundingBoxAscent,desc=c.measureText('g').actualBoundingBoxDescent;
  rows.forEach((t,i)=>{
   const base=Math.round(padT+i*rowH+cap),xy=base-xh,cy=base-cap,dy=base+desc;
   (cv._bands=i?cv._bands:[]).push([xy,base]);
   c.fillStyle=grad(c,0,W);c.fillRect(0,xy,W*prog,xh);
-  hline(c,cy,W,[2,5],1,sub);hline(c,xy,W,[6,5],1.3,ink);hline(c,base,W,[],2,ink);hline(c,dy,W,[2,5],1,sub);
-  c.font='700 '+fs+'px "Space Grotesk"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);inkOnBand(c,0,xy,W*prog,xh,()=>c.fillText(t,0,base));
-  if(wide){c.font='400 12px "JetBrains Mono"';c.textAlign='right';c.textBaseline='bottom';
-   c.fillStyle=sub;c.fillText('cap height',W,cy-4);c.fillStyle=ink;c.fillText('x-height',W,xy-4);if(isDark()&&prog>=.99)c.fillStyle='#2A2622';c.fillText('baseline',W,base-4);c.fillStyle=sub;c.fillText('descender',W,dy-4);c.textAlign='left';}
+  hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
+  c.font='700 '+fs+'px "Space Grotesk"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
+  if(wide){c.font='300 8px "JetBrains Mono"';c.textAlign='right';c.textBaseline='bottom';
+   c.fillStyle='#A89F95';c.fillText('cap height',W,cy-3);c.fillText('x-height',W,xy-3);c.fillText('descender',W,dy-3);c.fillStyle='rgba(42,38,34,.45)';c.fillText('baseline',W,base-3);c.textAlign='left';}
  });
 }
 function drawRw(){
@@ -495,22 +495,13 @@ function drawRwOne(cv){
  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,tw,H);c.font=mc.font;
  const base=Math.round(H/2+cap/2);
  cv._band=[base-xh,base];c.fillStyle=grad(c,0,tw);c.fillRect(0,base-xh,tw*(cv._p??1),xh);
- c.fillStyle=css('--ink');c.textBaseline='alphabetic';c.fillText('Rw',1,base);inkOnBand(c,0,base-xh,tw*(cv._p??1),xh,()=>c.fillText('Rw',1,base));}
-}
-function drawGlyphs(){document.querySelectorAll('canvas.glyph').forEach(drawGlyph);}
-function drawGlyph(cv){{if(!cv.offsetParent)return;const [c,W,H]=prep(cv);const t=cv.dataset.t;
-  const ink='#2A2622',sub='#75695E';c.fillStyle='#FAF7F2';c.fillRect(0,0,W,H);
-  let fs=H*.74;c.font='700 '+fs+'px "Space Grotesk"';const cap=c.measureText('H').actualBoundingBoxAscent,xh=c.measureText('x').actualBoundingBoxAscent;
-  const desc=c.measureText('p').actualBoundingBoxDescent,base=Math.round((H-(cap+desc))/2+cap),x=24;
-  cv._band=[base-xh,base];c.fillStyle=grad(c,0,W);c.fillRect(0,base-xh,W*(cv._p??1),xh);
-  hline(c,base-cap,W,[2,5],1,sub);hline(c,base-xh,W,[6,5],1.2,ink);hline(c,base,W,[],1.6,ink);hline(c,base+desc,W,[2,5],1,sub);
-  c.fillStyle=ink;c.textBaseline='alphabetic';c.fillText(t,x,base);}
+ c.fillStyle=css('--ink');c.textBaseline='alphabetic';c.fillText('Rw',1,base);}
 }
 function swipeCv(cv,draw,D=900){if(reduce||!ready||(cv._p??1)<1)return;cancelAnimationFrame(cv._a);cv._p=0;draw(cv);const t0=performance.now();const st=now=>{const t=Math.min(1,(now-t0)/D);cv._p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;draw(cv);if(t<1)cv._a=requestAnimationFrame(st);};cv._a=requestAnimationFrame(st);}
 let xbP=reduce?1:0,xbAnim=0;
-function drawXband(){document.querySelectorAll('.xband').forEach(el=>{if(!el.offsetParent)return;const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize);let pr=el.querySelector('.bl');if(!pr){pr=document.createElement('span');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);}const base=pr.getBoundingClientRect().top-el.getBoundingClientRect().top;const mc=document.createElement('canvas').getContext('2d');mc.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;const xh=mc.measureText('x').actualBoundingBoxAscent;el.style.backgroundPosition='0 '+(base-xh).toFixed(1)+'px';if(isDark()){el._band=[0,el.offsetHeight];el.style.backgroundPosition='0 0';el.style.backgroundSize=(xbP*100).toFixed(2)+'% 100%';el.style.color=xbP>.5?'#2A2622':'';el.style.paddingInline='.15em';return;}el.style.color='';el.style.paddingInline='';el._band=[base-xh,base];el.style.backgroundSize=(xbP*100).toFixed(2)+'% '+xh.toFixed(1)+'px';});}
+function drawXband(){document.querySelectorAll('.xband').forEach(el=>{if(!el.offsetParent)return;const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize);let pr=el.querySelector('.bl');if(!pr){pr=document.createElement('span');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);}const base=pr.getBoundingClientRect().top-el.getBoundingClientRect().top;const mc=document.createElement('canvas').getContext('2d');mc.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;const xh=mc.measureText('x').actualBoundingBoxAscent;el.style.backgroundPosition='0 '+(base-xh).toFixed(1)+'px';el._band=[base-xh,base];el.style.backgroundSize=(xbP*100).toFixed(2)+'% '+xh.toFixed(1)+'px';});}
 function xbSwipe(D=1100){if(reduce){xbP=1;drawXband();return;}cancelAnimationFrame(xbAnim);xbP=0;drawXband();const t0=performance.now()+150;const st=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D));xbP=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;drawXband();if(t<1)xbAnim=requestAnimationFrame(st);};xbAnim=requestAnimationFrame(st);}
-function drawAll(){drawMark();drawSpec();drawRw();drawGlyphs();drawXband();}
+function drawAll(){drawMark();drawSpec();drawRw();drawXband();}
 
 const bm=document.getElementById('bm-embed');
 if(bm){const host=location.hostname;
@@ -523,11 +514,12 @@ function route(){
  const h=(location.hash||'#home').slice(1);
  let v=h==='resume'?'contact':(views.find(s=>s.dataset.view===h)?h:'home');
  views.forEach(s=>s.classList.toggle('on',s.dataset.view===v));
- const sect=v.startsWith('case-')?'work':v;
+ const sect=v.startsWith('case-')?'home':v;
  navA.forEach(a=>a.getAttribute('href')==='#'+sect?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.getElementById('contact-band').style.display=(v==='contact')?'none':'';
- if(h==='resume'){requestAnimationFrame(toResume);}else{window.scrollTo(0,0);}
- const titles={home:'Rachel Weiss · UX Designer',work:'Work · Rachel Weiss',about:'About · Rachel Weiss',contact:'Contact and resume · Rachel Weiss'};
+ if(h==='resume'){requestAnimationFrame(toResume);}else if(h==='projects'||h==='work'){requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView());}else{window.scrollTo(0,0);}
+ document.querySelectorAll('video').forEach(m=>{if(!m.offsetParent){m.pause();return;}if(reduce)m.controls=true;else m.play().catch(()=>{m.controls=true;});});
+ const titles={home:'Rachel Weiss · UX Designer',about:'About · Rachel Weiss',contact:'Contact and resume · Rachel Weiss'};
  document.title=titles[v]||(document.querySelector('[data-view="'+v+'"] h2')?.textContent+' · Rachel Weiss');
  requestAnimationFrame(drawAll);
  if(v==='home'&&ready&&typeof intro==='function'&&routed){intro();markSwipe();}
@@ -535,18 +527,15 @@ function route(){
  routed=true;
 }
 window.addEventListener('hashchange',route);
-document.querySelector('a[href="#resume"]').addEventListener('click',e=>{if(location.hash==='#resume'){e.preventDefault();toResume();}});
-document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',()=>{const s=a.querySelector('small'),addr=a.getAttribute('href').slice(7);const done=()=>{s.textContent='Email copied ✓';clearTimeout(a._t);a._t=setTimeout(()=>{s.textContent=addr;},2500);};const old=()=>{const t=document.createElement('textarea');t.value=addr;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok)done();};if(navigator.clipboard)navigator.clipboard.writeText(addr).then(done,old);else old();}));
+document.querySelectorAll('a[href="#resume"],a[href="#projects"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{b.closest('ol').querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'});}));
+document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('small'),text=b.dataset.copy;const done=()=>{s.textContent='Copied ✓';clearTimeout(b._t);b._t=setTimeout(()=>{s.textContent='Copy';},2500);};const old=()=>{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok)done();};if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,old);else old();}));
+const head=document.querySelector('header');const setHead=()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px');new ResizeObserver(setHead).observe(head);setHead();
+for(const el of document.querySelectorAll('main p,main li:not(:has(*)),main dd,main td')){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last;while((n=w.nextNode()))if(n.nodeValue.trim())last=n;if(last)last.nodeValue=last.nodeValue.replace(/(\S) (\S{1,12}\s*)$/,'$1\u00a0$2');}
 const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
-const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',drawAll);
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(a&&e.detail>0)a.blur();});
-const tb=document.getElementById('themeBtn');
-function syncTheme(){const d=document.documentElement.dataset.theme==='dark';tb.querySelector('.tl').textContent=d?'Light mode':'Dark mode';tb.setAttribute('aria-pressed',d?'true':'false');tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
-tb.addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('rw-theme',n);}catch(e){}syncTheme();});
-syncTheme();
-const mo=new MutationObserver(drawAll);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let markP=reduce?1:0,markAnim=0;
-function drawMark(){if(!markEl)return;const d=isDark();markEl.style.backgroundSize=(markP*100).toFixed(2)+(d?'% 100%':'% 42%');markEl.style.backgroundPosition=d?'0 0':'0 88%';markEl.style.color=d&&markP>.5?'#2A2622':'';}
+function drawMark(){if(!markEl)return;markEl.style.backgroundSize=(markP*100).toFixed(2)+'% 42%';}
 function markSwipe(delay=250,D=1700){if(reduce){markP=1;drawMark();return;}cancelAnimationFrame(markAnim);markP=0;drawMark();const t0=performance.now()+delay;const st=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D));markP=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;drawMark();if(t<1)markAnim=requestAnimationFrame(st);};markAnim=requestAnimationFrame(st);}
 function intro(delay=250,D=2300){if(reduce){prog=1;drawAll();return;}cancelAnimationFrame(anim);prog=0;drawSpec();const t0=performance.now()+delay;const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D));prog=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;drawSpec();if(t<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
 route();
@@ -558,7 +547,7 @@ function inBand(e){
  const t=e.target;let el,y0,y1;
  const r=o=>o.getBoundingClientRect();
  if(t.id==='spec'){el=t;const y=e.clientY-r(t).top;return (t._bands||[]).some(b=>y>=b[0]&&y<=b[1])?['spec',el]:null;}
- if(t.matches&&t.matches('canvas.glyph,canvas.rwmark')){const y=e.clientY-r(t).top;return t._band&&y>=t._band[0]&&y<=t._band[1]?['cv',t]:null;}
+ if(t.matches&&t.matches('canvas.rwmark')){const y=e.clientY-r(t).top;return t._band&&y>=t._band[0]&&y<=t._band[1]?['cv',t]:null;}
  const xb=t.closest&&t.closest('.xband');if(xb){const y=e.clientY-r(xb).top;return xb._band&&y>=xb._band[0]&&y<=xb._band[1]?['xb',xb]:null;}
  const mk=t.closest&&t.closest('.big .mark');if(mk){for(const q of mk.getClientRects()){if(e.clientX<q.left||e.clientX>q.right)continue;const y=e.clientY-q.top,h=q.height;if(y>=h*.5&&y<=h*.94)return['mark',mk];}return null;}
  return null;}
@@ -567,7 +556,6 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!ready)r
   if(hit[0]==='spec'){if(prog>=1)intro(0,1900);}
   else if(hit[0]==='mark'){if(markP>=1)markSwipe(0,1300);}
   else if(hit[0]==='xb'){if(xbP>=1)xbSwipe(900);}
-  else if(el.classList.contains('glyph'))swipeCv(el,drawGlyph);
   else swipeCv(el,drawRwOne,700);}
  bandHit.el=el||null;});
 Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('400 12px "JetBrains Mono"')]).then(()=>{ready=true;drawAll();intro();markSwipe();if(document.querySelector('.view.on .xband'))xbSwipe();}).catch(()=>{prog=1;markP=1;ready=true;drawAll();});
