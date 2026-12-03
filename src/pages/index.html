@@ -138,7 +138,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 .links .btn{justify-content:space-between;min-height:58px;padding:0 22px;border-radius:14px;font-size:17px}
 .links small{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.8}
 .help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}.help div{border-top:2px solid var(--ink);padding-top:12px}.help h3{margin-bottom:8px}
-@media(max-width:600px){.links .btn.p{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-block:10px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches li{min-height:110px}.steps{gap:4px}.steps button{font-size:10px;padding:0}.cs-sec>h3{position:static}}
+@media(max-width:600px){.links .btn:first-child{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-block:10px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches li{min-height:110px}.steps{gap:4px}.steps button{font-size:10px;padding:0}.cs-sec>h3{position:static}}
 .down{display:inline-block;font-style:normal}
 @media(max-width:600px){.bar{padding-block:8px;row-gap:0}.bar nav{order:3;width:100%;margin:0}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.note{transition:rotate .25s}
@@ -401,8 +401,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">I'm looking for UX design internships and junior roles. I'd love to hear from you.</p>
   <div class="btns"><a class="btn s" href="#resume">Résumé below <i class="down" aria-hidden="true">↓</i></a><a class="btn s" href="#projects">See my work →</a></div></div>
   <div class="links">
-    <a class="btn p" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
-    <button class="btn s copy" type="button" data-copy="rach.mountains23@gmail.com"><span>Copy email address</span><small aria-live="polite">Copy</small></button>
+    <a class="btn s" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
     <a class="btn s" href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
     <a class="btn s" href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
     <a class="btn s" href="Rachel-Weiss-Resume.pdf" target="_blank" rel="noopener noreferrer"><span>Résumé PDF</span><small>Open ↗</small></a>
@@ -428,8 +427,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <div class="contact band" id="contact-band"><div class="wrap ct">
   <div><h2>Let’s make something epic.</h2><p style="margin-top:14px">Open to UX design internships and junior roles.</p></div>
   <div class="links">
-    <a class="btn p" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
-    <button class="btn s copy" type="button" data-copy="rach.mountains23@gmail.com"><span>Copy email address</span><small aria-live="polite">Copy</small></button>
+    <a class="btn s" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rach.mountains23@gmail.com" target="_blank" rel="noopener noreferrer"><span>Email me in Gmail</span><small>rach.mountains23@gmail.com ↗</small></a>
     <a class="btn s" href="https://www.linkedin.com/in/rachel-weiss23" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>rachel-weiss23 ↗</small></a>
     <a class="btn s" href="https://www.instagram.com/livehappyrach/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@livehappyrach ↗</small></a>
     <a class="btn s" href="Rachel-Weiss-Resume.pdf" target="_blank" rel="noopener noreferrer"><span>Résumé PDF</span><small>Open ↗</small></a>
@@ -443,7 +441,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <script>
 {
 const work=[
- {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces crowned with fruit and objects, pasted on a wall'},
+ {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces with fruit and objects flowing from the mind, pasted on a wall'},
  {id:'case-grandpa',kind:'Real client',title:'User Experience for PonyTracker',hook:'A UX audit and redesign for my grandpa\'s equine management software.',role:'UX/UI designer',tags:['UX audit','Visual design','Heuristics'],img:'thumb-ponytracker.svg',alt:'PonyTracker redesign headline: Because you care'},
  {id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','AI-assisted build'],img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}
 ];
@@ -529,7 +527,6 @@ function route(){
 window.addEventListener('hashchange',route);
 document.querySelectorAll('a[href="#resume"],a[href="#projects"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{b.closest('ol').querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'});}));
-document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('small'),text=b.dataset.copy;const done=()=>{s.textContent='Copied ✓';clearTimeout(b._t);b._t=setTimeout(()=>{s.textContent='Copy';},2500);};const old=()=>{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok)done();};if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,old);else old();}));
 const head=document.querySelector('header');const setHead=()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px');new ResizeObserver(setHead).observe(head);setHead();
 for(const el of document.querySelectorAll('main p,main li:not(:has(*)),main dd,main td')){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last;while((n=w.nextNode()))if(n.nodeValue.trim())last=n;if(last)last.nodeValue=last.nodeValue.replace(/(\S) (\S{1,12}\s*)$/,'$1\u00a0$2');}
 const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
