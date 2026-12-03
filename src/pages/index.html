@@ -192,18 +192,13 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   <h2 class="cs-title">Personal Portfolio</h2>
   <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Designing a portfolio people can understand in&nbsp;seconds.</p>
   <img class="cs-hero" src="pp-desktop.jpg" alt="An early version of the portfolio homepage with Rachel Weiss set as a type specimen" loading="lazy">
-  <div class="ov" id="pp-define">
+  <div class="ov ov-solo">
     <dl>
       <div><dt>Role</dt><dd>UX designer and researcher, building with Claude (AI)</dd></div>
       <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
       <div><dt>Tools</dt><dd>Figma, Claude (Anthropic’s AI), HTML, CSS, JavaScript</dd></div>
       <div><dt>Participants</dt><dd>3 industry professionals, 5 friends and family</dd></div>
     </dl>
-    <div>
-      <h3 style="margin-bottom:12px">The problem</h3>
-      <p>Hiring managers skim. If visitors can't tell who I am and what I do right away, they move on. I wanted a portfolio first-time visitors could understand and navigate without&nbsp;thinking.</p>
-      <p><b>Project question:</b> How can I design a portfolio that clearly presents my work, skills and experience, and is easy for anyone to&nbsp;navigate?</p>
-    </div>
   </div>
   <ol class="steps" aria-label="Design process, jump to a section"><li><button type="button" data-go="pp-research">Empathize</button></li><li><button type="button" data-go="pp-define">Define</button></li><li><button type="button" data-go="pp-brand">Ideate</button></li><li><button type="button" data-go="pp-build">Prototype</button></li><li><button type="button" data-go="pp-test">Test</button></li><span class="slider" aria-hidden="true"></span></ol>
   <p class="label mono">Pick a step to jump to it. Testing happens next, over the break.</p>
@@ -219,7 +214,13 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <img class="fig" src="moodboard.jpg" alt="Moodboard of portfolio screenshots with handwritten orange notes" loading="lazy"><p class="cap">My moodboard, with notes on what caught my eye</p>
   </div></div>
 
-  <div class="cs-sec" id="pp-brand"><h3>02 · Brand</h3><div>
+  <div class="cs-sec" id="pp-define"><h3>02 · Define</h3><div>
+    <h4 style="margin:0 0 8px">The problem</h4>
+      <p>Hiring managers skim. If visitors can't tell who I am and what I do right away, they move on. I wanted a portfolio first-time visitors could understand and navigate without&nbsp;thinking.</p>
+      <p><b>Project question:</b> How can I design a portfolio that clearly presents my work, skills and experience, and is easy for anyone to&nbsp;navigate?</p>
+  </div></div>
+
+  <div class="cs-sec" id="pp-brand"><h3>03 · Brand</h3><div>
     <p>I answered ten questions about who I am, then explored 20+ directions. My first-instinct line was "I design things that are <b>beautiful and true</b>." <b>Type Lab</b> won, because type is genuinely my&nbsp;thing.</p>
     <img class="fig" src="brand-directions.jpg" alt="Ten brand directions explored, from Field Journal to the chosen Type Lab" loading="lazy"><p class="cap">Ten of the 20+ directions I explored</p>
     <img class="fig" src="pp-wordmark.jpg" alt="Rachel Weiss wordmark with labeled cap height, x-height, baseline and descender lines and an orange gradient x-height band" loading="lazy"><p class="cap">My name as a type specimen, with lines measured from the font's real&nbsp;metrics</p>
@@ -233,7 +234,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <div class="note"><b>Accessibility</b>Bright orange is only ever a fill behind dark text. Where orange is text, I use a deeper shade so it stays&nbsp;readable.</div>
   </div></div>
 
-  <div class="cs-sec" id="pp-build"><h3>03 · Build</h3><div>
+  <div class="cs-sec" id="pp-build"><h3>04 · Build</h3><div>
     <p>I made the design decisions and gave the feedback, and Claude, Anthropic’s AI, wrote the HTML, CSS and JavaScript with me. The layout works on desktops and phones.</p>
     <div class="duo">
       <figure><img class="fig" src="pp-phone.jpg" alt="Homepage on a phone with the name stacked on two lines" loading="lazy"><figcaption class="cap">Phone</figcaption></figure>
@@ -242,14 +243,14 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <p>Seeing it in a real browser led to changes: a headline that sounds like me, simpler navigation and no single words stranded on a last line.</p>
   </div></div>
 
-  <div class="cs-sec"><h3>04 · Critique</h3><div>
+  <div class="cs-sec"><h3>05 · Critique</h3><div>
     <p>Classmates said their eyes didn't know where to go on my project cards. I added real thumbnails and gave each card one clear order: label, title, hook, tags,&nbsp;link.</p>
     <img class="fig" src="pp-cards-before.jpg" alt="Before: text-heavy project cards with an Industry and Role grid" loading="lazy"><p class="cap">Before</p>
     <img class="fig" src="pp-cards-after.jpg" alt="After: project cards with a thumbnail, small label, large title, short hook, tags and link" loading="lazy"><p class="cap">After</p>
     <p>I also added an orange swipe to the navigation, built out every project page and later simplified the site to a single light&nbsp;theme.</p>
   </div></div>
 
-  <div class="cs-sec" id="pp-test"><h3>05 · Testing</h3><div>
+  <div class="cs-sec" id="pp-test"><h3>06 · Testing</h3><div>
     <div class="note"><b>Scenario</b>"You're a hiring manager looking for a UX design intern. Rachel just applied, and you have five minutes. Think out loud as you&nbsp;go."</div>
     <table class="stack">
       <thead><tr><th>Task</th><th>Result</th></tr></thead>
@@ -521,7 +522,7 @@ window.addEventListener('hashchange',route);
 document.querySelectorAll('a[href="#resume"],a[href="#projects"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'})));
 const stepBtns=[...document.querySelectorAll('[data-go]')],stepOl=document.querySelector('.steps'),slider=document.querySelector('.slider');
-const stepOrder=['pp-define','pp-research','pp-brand','pp-build','pp-test'].map(id=>[document.getElementById(id),stepBtns.findIndex(b=>b.dataset.go===id)]);
+const stepOrder=['pp-research','pp-define','pp-brand','pp-build','pp-test'].map(id=>[document.getElementById(id),stepBtns.findIndex(b=>b.dataset.go===id)]);
 function spy(){if(!stepOl.offsetParent)return;const line=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||65)+stepOl.offsetHeight+60;let on=-1;for(const [el,i] of stepOrder)if(el.getBoundingClientRect().top<=line)on=i;stepBtns.forEach((b,i)=>i===on?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));slider.style.opacity=on<0?0:1;if(on>=0)slider.style.transform='translateX('+on*100+'%)';}
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);addEventListener('hashchange',()=>requestAnimationFrame(spy));spy();
 const head=document.querySelector('header');const setHead=()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px');new ResizeObserver(setHead).observe(head);setHead();
