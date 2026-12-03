@@ -77,7 +77,11 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;background:var(--card)}
-.snaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}.snaps .photo{aspect-ratio:1/1;object-position:50% 30%}.snaps .wide{grid-column:1/-1;aspect-ratio:3/2;object-position:50% 40%}
+.scrap{float:right;width:clamp(120px,24%,180px);aspect-ratio:1/1;object-fit:cover;background:#fff;padding:6px;margin:4px 0 14px 22px;box-shadow:0 4px 12px rgb(42 38 34 / .22);transform:rotate(3deg)}
+.scrap.l{float:left;margin:4px 22px 14px 0;transform:rotate(-3.5deg)}
+.scrap.w{aspect-ratio:3/2;width:clamp(150px,30%,230px)}
+.about .facts{clear:both}
+@media(max-width:600px){.scrap{width:116px;margin-left:14px}.scrap.l{margin-right:14px}.scrap.w{width:140px}}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .facts li{display:grid;grid-template-columns:9em 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .facts li b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub);padding-top:3px}
@@ -390,18 +394,13 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <p>I'm a mountain girl from Wyoming, and I'm happiest outside with a big view in front of&nbsp;me.</p>
     <p>I'm curious about people: how they think, what they notice and what makes them feel at&nbsp;home. That curiosity is where my design starts, but this page is about the&nbsp;rest of&nbsp;me!</p>
   </div>
-</div></div><div class="band" style="padding-top:0"><div class="wrap"><div class="snaps">
-  <img class="photo" src="about-tetons.jpg" width="1000" height="1024" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her">
-  <img class="photo" src="about-cave.jpg" width="1000" height="1012" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark">
-  <img class="photo wide" src="about-family.jpg" width="1198" height="764" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">
-</div></div></div>
-<div class="band" style="padding-top:0"><div class="wrap about" style="grid-template-columns:minmax(0,760px)">
+</div></div><div class="band" style="padding-top:0"><div class="wrap about" style="grid-template-columns:minmax(0,760px)">
   <div>
     <div class="sec-head" style="margin-bottom:18px"><h2><span class="xband">A little more about me</span></h2></div>
-    <p>The mountains are home. Hiking is how I reset, and a long trail with good people is my favorite kind of&nbsp;day.</p>
-    <p>I'm the oldest of 11 kids, so I learned to talk with lots of different personalities from a very young age. I figured out how to explain things so everyone could follow, how to listen when someone was upset, and how to get a whole table of people pulling in the same&nbsp;direction.</p>
+    <p><img class="scrap" src="about-tetons.jpg" width="180" height="180" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her" style="object-position:30% 40%">The mountains are home. Hiking is how I reset, and a long trail with good people is my favorite kind of&nbsp;day.</p>
+    <p><img class="scrap l w" src="about-family.jpg" width="230" height="153" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">I'm the oldest of 11 kids, so I learned to talk with lots of different personalities from a very young age. I figured out how to explain things so everyone could follow, how to listen when someone was upset, and how to get a whole table of people pulling in the same&nbsp;direction.</p>
     <p>I'm super passionate about communication and team synergy. I played college basketball in Oregon, where I learned that a team is at its best when everyone knows their role and trusts each&nbsp;other. I love being the person who helps people understand each other and do great things&nbsp;together.</p>
-    <p>When I'm not outside, you'll find me two-stepping at a country swing dance, journaling, or getting lost in art&nbsp;history.</p>
+    <p><img class="scrap" src="about-cave.jpg" width="180" height="180" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark" style="object-position:60% 40%;transform:rotate(-2.5deg)">When I'm not outside, you'll find me two-stepping at a country swing dance, journaling, or getting lost in art&nbsp;history.</p>
     <ul class="facts">
       <li><b>Home</b><span>A Wyoming mountain girl</span></li>
       <li><b>Off the clock</b><span>Hiking, country swing dancing, journaling, art history and time with my 10 brothers and&nbsp;sisters!</span></li>
