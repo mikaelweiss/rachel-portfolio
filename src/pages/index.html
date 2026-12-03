@@ -77,6 +77,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;background:var(--card)}
+.snaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}.snaps .photo{aspect-ratio:1/1;object-position:50% 30%}.snaps .wide{grid-column:1/-1;aspect-ratio:3/2;object-position:50% 40%}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .facts li{display:grid;grid-template-columns:9em 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .facts li b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sub);padding-top:3px}
@@ -389,7 +390,12 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
     <p>I'm a mountain girl from Wyoming, and I'm happiest outside with a big view in front of&nbsp;me.</p>
     <p>I'm curious about people: how they think, what they notice and what makes them feel at&nbsp;home. That curiosity is where my design starts, but this page is about the&nbsp;rest of&nbsp;me!</p>
   </div>
-</div></div><div class="band" style="padding-top:0"><div class="wrap about" style="grid-template-columns:minmax(0,760px)">
+</div></div><div class="band" style="padding-top:0"><div class="wrap"><div class="snaps">
+  <img class="photo" src="about-tetons.jpg" width="1000" height="1024" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her">
+  <img class="photo" src="about-cave.jpg" width="1000" height="1012" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark">
+  <img class="photo wide" src="about-family.jpg" width="1198" height="764" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">
+</div></div></div>
+<div class="band" style="padding-top:0"><div class="wrap about" style="grid-template-columns:minmax(0,760px)">
   <div>
     <div class="sec-head" style="margin-bottom:18px"><h2><span class="xband">A little more about me</span></h2></div>
     <p>The mountains are home. Hiking is how I reset, and a long trail with good people is my favorite kind of&nbsp;day.</p>
