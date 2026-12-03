@@ -513,7 +513,7 @@ function route(){
  views.forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  const sect=v.startsWith('case-')?'home':v;
  navA.forEach(a=>a.getAttribute('href')==='#'+sect?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.getElementById('contact-band').style.display=(v==='contact')?'none':'';
+ document.getElementById('contact-band').style.display=(v==='contact'||v==='about')?'none':'';
  if(h==='resume'){requestAnimationFrame(toResume);}else if(h==='projects'||h==='work'){requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView());}else{window.scrollTo(0,0);}
  document.querySelectorAll('video').forEach(m=>{if(!m.offsetParent){m.pause();return;}if(reduce)m.controls=true;else m.play().catch(()=>{m.controls=true;});});
  const titles={home:'Rachel Weiss · UX Designer',about:'About · Rachel Weiss',contact:'Contact and resume · Rachel Weiss'};
