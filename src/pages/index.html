@@ -132,9 +132,10 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 .embed .fb span{border-bottom:2px solid var(--o);font-weight:500}
 .cs-hero{display:block;width:100%;border-radius:0;border:1.5px solid var(--edge);margin-top:28px}
 .cs-sec img.fig{display:block;width:100%;padding:10px;background:var(--card);border-radius:0;border:1.5px solid var(--edge);box-shadow:0 8px 22px rgb(42 38 34 / .10);margin:12px 0 8px}
-figure.vfig{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:22px;align-items:start;margin:14px 0 30px}
-.cs-sec figure.vfig img.fig{margin:0}.vfig .cap{margin:0;padding-top:6px;line-height:1.5;font-size:12.5px}
-@media(max-width:700px){figure.vfig{grid-template-columns:minmax(0,1fr);gap:8px}.vfig .cap{order:2;padding-top:0}}
+figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:var(--g);align-items:start;width:calc(100% + 15em + var(--g));margin:14px 0 30px calc(-15em - var(--g))}
+.cs-sec figure.vfig img.fig{margin:0}.vfig .cap{margin:0;padding-top:6px;line-height:1.5;font-size:12.5px;padding-right:8px}
+[data-view=case-bodifi] .cs-sec>h3{z-index:2;background:var(--bg)}
+@media(max-width:700px){figure.vfig{width:auto;margin:14px 0 30px;grid-template-columns:minmax(0,1fr);gap:8px}.vfig .cap{order:2;padding-top:0}}
 .cs-sec h4{font-size:20px;line-height:1.2;margin:26px 0 8px}
 .cs-sec ul,.cs-sec ol{margin:8px 0 16px;padding-left:1.25em}.cs-sec li{margin:5px 0;line-height:1.5}
 .cap{font-size:13px;color:var(--sub);font-family:"JetBrains Mono",monospace}
