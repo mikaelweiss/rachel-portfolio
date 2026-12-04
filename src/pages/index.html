@@ -675,7 +675,7 @@ function drawSpec(){
  rows.forEach((t,i)=>{
   const base=Math.round(padT+i*rowH+cap),xy=base-xh,cy=base-cap,dy=base+desc;
   (cv._bands=i?cv._bands:[]).push([xy,base]);
-  c.fillStyle=grad(c,0,W);c.fillRect(0,xy,W*prog,xh);
+  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);c.fillStyle=grad(c,0,W);c.fillRect(bx,xy,(W-bx)*prog,xh);
   hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
   c.font='700 '+fs+'px "Instrument Sans"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
   if(wide){c.font='300 8px "Instrument Sans"';c.textAlign='right';c.textBaseline='bottom';
