@@ -321,7 +321,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   </div></div>
   <div class="cs-sec"><h3>03 · What I learned</h3><div><p>This was my first UX project. It taught me that small inconsistencies add up, and that the most important action on a page should also be the easiest to see.</p></div></div>
   
-  <div class="next"><a class="back mono" href="#case-beautiful-minds">← Beautiful Minds</a><a class="back mono" href="#case-portfolio">Next: Personal Portfolio →</a></div>
+  <div class="next"><a class="back mono" href="#case-beautiful-minds">← Beautiful Minds</a><a class="back mono" href="#case-bodifi">Next: Bodifi →</a></div>
 </div></div></section>
 
 <!-- CASE: BEAUTIFUL MINDS -->
@@ -383,7 +383,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   <div class="cs-sec"><h3>07 · On Behance</h3><div><div class="embed" id="bm-embed" data-src="https://www.behance.net/embed/project/247141695?ilo0=1" data-link="https://www.behance.net/gallery/247141695/Beautiful-Minds"></div></div></div>
   <img class="cs-hero" src="bm-wall.jpg" alt="A woman walks past a wall of Beautiful Minds posters with the Thrive Causemetics logo" loading="lazy">
   <p style="text-align:center;margin:28px auto 0;font-size:20px;color:var(--sub)">Thank you for viewing!</p>
-  <div class="next"><a class="back mono" href="#case-portfolio">← Personal Portfolio</a><a class="back mono" href="#case-grandpa">Next: PonyTracker →</a></div>
+  <div class="next"><a class="back mono" href="#case-bodifi">← Bodifi</a><a class="back mono" href="#case-grandpa">Next: PonyTracker →</a></div>
 </div></div></section>
 
 <!-- ABOUT -->
@@ -424,7 +424,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
   <div class="sec-head"><h2>Résumé</h2><a class="btn p" href="Rachel-Weiss-Resume.pdf" download>Download PDF ↓</a></div>
   <div class="cs-sec" style="border-top:0;padding-top:0"><h3>Focus</h3><div><p>UX design with a psychology foundation: research, usability testing, typography and visual design.</p></div></div>
   <div class="cs-sec"><h3>Education</h3><div><p>UX/UI and graphic design studies<br><span class="label">School and dates to add</span></p><p>Psychology studies, while playing college basketball in Oregon<br><span class="label">School and dates to add</span></p></div></div>
-  <div class="cs-sec"><h3>Projects</h3><div><p><a href="#case-beautiful-minds">Beautiful Minds</a> · ad campaign</p><p><a href="#case-grandpa">PonyTracker</a> · UX redesign of my grandpa's equine software website, using <em>Don't Make Me Think</em></p><p><a href="#case-portfolio">Personal Portfolio</a> · research, Figma, usability testing, built with Claude (AI)</p></div></div>
+  <div class="cs-sec"><h3>Projects</h3><div><p><a href="#case-beautiful-minds">Beautiful Minds</a> · ad campaign</p><p><a href="#case-grandpa">PonyTracker</a> · UX redesign of my grandpa's equine software website, using <em>Don't Make Me Think</em></p><p><a href="#case-bodifi">Bodifi</a> · gym website redesign and my first usability tests</p></div></div>
   <div class="cs-sec"><h3>Skills</h3><div><p>User research · Usability testing · Wireframing · Prototyping · Typography · Color · Visual design · Figma · HTML · CSS</p></div></div>
   <p class="draft">Draft. Rachel to add schools, dates and experience.</p>
 </div></div></section>
@@ -448,11 +448,11 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 const work=[
  {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces with fruit and objects flowing from the mind, pasted on a wall'},
  {id:'case-grandpa',kind:'Real client',title:'User Experience for PonyTracker',hook:'A UX audit and redesign for my grandpa\'s equine management software.',role:'UX/UI designer',tags:['UX audit','Visual design','Heuristics'],img:'thumb-ponytracker.svg',alt:'PonyTracker redesign headline: Because you care'},
- {id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','AI-assisted build'],img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}
+ {hidden:true,id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','AI-assisted build'],img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=w=>`<a class="card" href="#${w.id}"><img class="shot" src="${esc(w.img)}" alt="${esc(w.alt)}" loading="lazy"><div class="cbody"><span class="label mono">${esc(w.kind)} · ${esc(w.role)}</span><h3>${esc(w.title)}</h3><p class="hook">${esc(w.hook)}</p><div class="tags">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="go">${esc(w.cta||'View case study')} →</span></div></a>`;
-document.getElementById('cards-home').innerHTML=work.map(card).join('');
+document.getElementById('cards-home').innerHTML=work.filter(w=>!w.hidden).map(card).join('');
 
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color;};
