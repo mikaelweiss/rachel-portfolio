@@ -77,6 +77,10 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .tag{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px}.tag+.tag::before{content:"·";margin:0 8px}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
+.wrap.aboutflow{max-width:1040px}.aboutflow p{max-width:none}
+.aboutflow::after{content:"";display:block;clear:both}
+.aboutflow>.photo{float:left;width:38%;margin:0 clamp(24px,5vw,64px) 28px 0}
+@media(max-width:760px){.aboutflow>.photo{float:none;width:100%;margin:0 0 24px}}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:0;background:var(--card)}
 .scrap{float:right;width:clamp(120px,24%,180px);aspect-ratio:1/1;object-fit:cover;background:#fff;padding:6px;margin:4px 0 14px 22px;box-shadow:0 4px 12px rgb(42 38 34 / .22);transform:rotate(3deg)}
 .scrap.l{float:left;margin:4px 22px 14px 0;transform:rotate(-3.5deg)}
@@ -574,21 +578,16 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
 </div></div></section>
 
 <!-- ABOUT -->
-<section class="view" data-view="about"><div class="band"><div class="wrap about">
+<section class="view" data-view="about"><div class="band"><div class="wrap aboutflow">
   <img class="photo" src="rachel@2x.jpg" srcset="rachel.jpg 536w, rachel@2x.jpg 1072w" sizes="(max-width:760px) 90vw, 480px" width="1072" height="932" alt="Rachel Weiss smiling in front of a bright orange paint stroke">
-  <div>
-    <div class="sec-head" style="margin-bottom:18px"><h2>Hi, I’m Rach.</h2></div>
-    <p>I'm a mountain girl from Wyoming, and I'm happiest outside with a big view in front of&nbsp;me.</p>
+  <div class="sec-head" style="margin-bottom:18px"><h2>Hi, I’m Rach.</h2></div>
+  <p>I'm a mountain girl from Wyoming, and I'm happiest outside with a big view in front of&nbsp;me.</p>
     <p>I'm curious about people: how they think, what they notice and what makes them feel at&nbsp;home. That curiosity is where my design starts, but here is a bit more about&nbsp;me!</p>
-  </div>
-</div></div><div class="band" style="padding-top:0"><div class="wrap about" style="grid-template-columns:minmax(0,760px)">
-  <div>
-    <div class="sec-head" style="margin-bottom:18px"><h2><span class="xband">A little more about me</span></h2></div>
-    <p><img class="scrap" src="about-tetons.jpg" width="180" height="180" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her" style="object-position:30% 40%">The mountains are home. Hiking, caving or climbing is how I reset, and an adventure with good people is my favorite kind of&nbsp;day!</p>
-    <p><img class="scrap l w" src="about-family.jpg" width="230" height="153" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">I'm the oldest of 11 kids, so I learned lots of communication skills from a very young age. I'm super passionate about communication and team&nbsp;synergy.</p>
-    <p>I played college basketball in Oregon, where I learned that a team is at its best when everyone knows their role and trusts each other. I love being the person who helps people understand each other and do great things&nbsp;together.</p>
+  <div class="sec-head" style="margin:26px 0 14px;border-top:0;padding-top:0"><h2><span class="xband">A little more about me</span></h2></div>
+    <p>The mountains are home. Hiking, caving or climbing is how I reset, and an adventure with good people is my favorite kind of&nbsp;day!</p>
+    <p><img class="scrap" src="about-tetons.jpg" width="180" height="180" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her" style="object-position:30% 40%">I'm the oldest of 11 kids, so I learned lots of communication skills from a very young age. I'm super passionate about communication and team&nbsp;synergy.</p>
+    <p><img class="scrap l w" src="about-family.jpg" width="230" height="153" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">I played college basketball in Oregon, where I learned that a team is at its best when everyone knows their role and trusts each other. I love being the person who helps people understand each other and do great things&nbsp;together.</p>
     <p><img class="scrap" src="about-cave.jpg" width="180" height="180" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark" style="object-position:60% 40%;transform:rotate(-2.5deg)">I LOVE to learn!! I am currently a student at BYUI and I am loving it. Learning how to learn and learn well is something I am consistently trying to apply to my&nbsp;life!</p>
-  </div>
 </div></div></section>
 
 <!-- CONTACT (with resume) -->
