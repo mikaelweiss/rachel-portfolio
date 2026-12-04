@@ -99,11 +99,11 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
 .back:hover,.btn.s:hover{background:var(--ink);color:var(--bg)}
 .cs-title{font-size:clamp(34px,5vw,60px);letter-spacing:-.03em;line-height:1.02}
 .ov.ov-solo{grid-template-columns:minmax(0,1fr)}
-[data-view=case-beautiful-minds] .ov,[data-view=case-beautiful-minds] .cs-sec{border-top:0}
-[data-view=case-beautiful-minds] .ov{padding-top:0;padding-bottom:34px}
-[data-view=case-beautiful-minds] .cs-hero,[data-view=case-beautiful-minds] .embed,[data-view=case-beautiful-minds] .motion video{border:0;border-radius:0}
-[data-view=case-beautiful-minds] .cs-sec img.fig{border-radius:0}
-[data-view=case-beautiful-minds] .cs-sec img.fig{padding:0;border:0;box-shadow:none;background:none}
+:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .ov,:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .cs-sec{border-top:0}
+:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .ov{padding-top:0;padding-bottom:34px}
+:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .cs-hero,:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .embed,:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .motion video{border:0;border-radius:0}
+:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .cs-sec img.fig{border-radius:0}
+:is([data-view=case-beautiful-minds],[data-view=case-bodifi]) .cs-sec img.fig{padding:0;border:0;box-shadow:none;background:none}
 .ov{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
 .ov dl{margin:0;display:grid;gap:14px}
 .ov dt{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--sub)}
@@ -132,6 +132,8 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 .embed .fb span{border-bottom:2px solid var(--o);font-weight:500}
 .cs-hero{display:block;width:100%;border-radius:0;border:1.5px solid var(--edge);margin-top:28px}
 .cs-sec img.fig{display:block;width:100%;padding:10px;background:var(--card);border-radius:0;border:1.5px solid var(--edge);box-shadow:0 8px 22px rgb(42 38 34 / .10);margin:12px 0 8px}
+.cs-sec h4{font-size:20px;line-height:1.2;margin:26px 0 8px}
+.cs-sec ul,.cs-sec ol{margin:8px 0 16px;padding-left:1.25em}.cs-sec li{margin:5px 0;line-height:1.5}
 .cap{font-size:13px;color:var(--sub);font-family:"JetBrains Mono",monospace}
 .next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -325,6 +327,181 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 </div></div></section>
 
 <!-- CASE: BEAUTIFUL MINDS -->
+<section class="view" data-view="case-bodifi"><div class="band"><div class="wrap">
+  <a class="back mono" href="#projects">← All projects</a>
+  <p class="label mono">Class project, taken further · My first usability tests</p>
+  <h2 class="cs-title">Bodifi Gym Website Redesign</h2>
+  <p style="font-size:clamp(19px,2vw,24px);margin-top:12px">Redesigning a gym's landing page for people who work out to feel better, not to look&nbsp;better.</p>
+  <img class="cs-hero" src="bodifi-v1-clean-1-hero.jpg" alt="Version 1 of the Bodifi landing page: a group fitness class under a blue overlay with the headline A healthier MIND starts with MOVEMENT" loading="lazy">
+  <div class="ov">
+    <dl>
+      <div><dt>Role</dt><dd>UX designer<br>Research and testing<br>Design system</dd></div>
+      <div><dt>Client</dt><dd>Bodifi, a real gym in eastern Idaho (Idaho Falls, Ammon, Rexburg)</dd></div>
+      <div><dt>Audience</dt><dd>People who go to the gym mainly for their mental health</dd></div>
+      <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+      <div><dt>Full project</dt><dd><a href="https://scrum-plus-98648248.figma.site/#top" target="_blank" rel="noopener noreferrer">View version 1</a></dd></div>
+    </dl>
+    <div>
+      <h3 style="margin-bottom:12px">The problem</h3>
+      <p>Most gym websites sell physical change: push harder, get stronger, before and after bodies. But many people use the gym mainly to manage stress, clear their head and build a routine. For them, that message can feel intimidating or simply irrelevant.</p>
+      <p><b>Project question:</b> What does someone need from a gym website when they aren't there to change their&nbsp;body?</p>
+      <div class="note"><b>An honest note</b>This was the first time I ever ran user testing. The design came from careful reasoning, and then real people used it in ways I didn't expect. This page shows that whole process, including what I got&nbsp;wrong.</div>
+    </div>
+  </div>
+
+  <div class="cs-sec"><h3>01 · The original site</h3><div>
+    <p>Bodifi's Idaho Falls page leads with “Best Gym in Idaho Falls” and a “View Memberships” button. Its language is mostly about performance: “peak performance”, “Endurance. Strength. Mobility.” Recovery words like “relax and recharge” show up, but <b>mental health is never mentioned</b>. It also lists its amenities and three pricing tiers plainly.</p>
+    <div class="slot">Screenshot of the original Bodifi site: to add</div>
+    <p>Someone looking for stress relief would have to infer it from a few words. That was the gap I designed&nbsp;for.</p>
+  </div></div>
+
+  <div class="cs-sec"><h3>02 · Research</h3><div>
+    <p>Our class team started by separating what we knew from what we were assuming.</p>
+    <table class="stack"><thead><tr><th>Facts</th><th>Assumptions</th></tr></thead><tbody>
+      <tr><td>People experience stress</td><td>People go mainly for mental release</td></tr>
+      <tr><td>Exercise helps with stress</td><td>They want the mental benefits more than the physical ones</td></tr>
+      <tr><td>People go to the gym for different reasons</td><td>They want to clear their head and slow down</td></tr>
+      <tr><td>People can feel pressure around exercise and appearance</td><td>They want clarity more than being overwhelmed</td></tr>
+    </tbody></table>
+    <h4>Using AI as a research partner, and pushing back</h4>
+    <p>I used an AI chat to check our ledger against research from the CDC and recent PubMed reviews on exercise and college students' stress, anxiety and wellbeing. I agreed with all four facts. But its first framing of the problem was messy and pulled in too many directions, so I had it narrow the focus to one audience: people who go to the gym for mental benefits.</p>
+    <p>It also helped me see that our “facts” mixed three different things: <b>evidence-backed outcomes</b>, <b>the archetype's motivations</b> (how we chose to define the user) and <b>design hypotheses</b> that the site needed to test. And research finds mental health benefits at light, moderate and vigorous intensity, so the site doesn't need to sell&nbsp;intensity.</p>
+    <p class="cap">Sources: <a href="https://www.cdc.gov/physical-activity-basics/benefits/" target="_blank" rel="noopener noreferrer">CDC, Benefits of Physical Activity</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41586005/" target="_blank" rel="noopener noreferrer">PubMed review</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39692765/" target="_blank" rel="noopener noreferrer">PubMed meta-analysis</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11196957/" target="_blank" rel="noopener noreferrer">PMC review</a></p>
+  </div></div>
+
+  <div class="cs-sec"><h3>03 · The Resetter</h3><div>
+    <p>I turned the research into one archetype: <b>The Resetter</b>, someone who exercises not to escape their body, but to escape the noise in their head. They want to feel clearer, calmer and grounded, and they don't want pressure, intimidation, judgment or comparison. It describes a motivation, not a demographic or a clinical condition.</p>
+    <div class="note"><b>North star</b>Help me feel better, not look better.</div>
+    <p>The landing page follows their journey:</p>
+    <table class="stack"><thead><tr><th>Stage</th><th>What they feel or need</th></tr></thead><tbody>
+      <tr><td><b>Arrive</b></td><td>Stressed, distracted, mentally busy, tired</td></tr>
+      <tr><td><b>Move</b></td><td>Release stress, clear the mind, choose an activity without pressure</td></tr>
+      <tr><td><b>Reset</b></td><td>Calmer, clearer, more focused, ready for the rest of the day</td></tr>
+    </tbody></table>
+    <p>I wrote ten design principles from this, including <b>calm over aggressive</b>, <b>mental outcomes over physical outcomes</b>, <b>choice over prescribed workouts</b>, <b>clarity over information overload</b> and <b>consistency over intensity</b>. The copy rules: no shame language like “no excuses”, and no claims that exercise cures anything.</p>
+  </div></div>
+
+  <div class="cs-sec"><h3>04 · Version 1</h3><div>
+    <p>I built version 1 in Figma Make. Every choice had a reason, and the notes below are the reasoning I wrote before testing. Some of it held up. Some of it didn't.</p>
+    <img class="fig" src="bodifi-v1-1-hero.jpg" alt="Hero section of version 1 with my design notes in the margins" loading="lazy">
+    <p class="cap">Lead with a feeling, not equipment. The page should feel like the benefit it promises.</p>
+    <img class="fig" src="bodifi-v1-clean-2-how-do-you-want-to-feel.jpg" alt="How do you want to feel: four cards, Recharged, Calm, Clear-headed and Connected" loading="lazy">
+    <p class="cap">“How do you want to feel?” groups the gym by the feeling you leave with, not by workout.</p>
+    <img class="fig" src="bodifi-v1-3-amenities-carousel.jpg" alt="The Move, then restore amenities carousel with my design notes in the margins" loading="lazy">
+    <p class="cap">The amenities carousel. I meant it to keep things moving gently. Testing proved me wrong.</p>
+    <img class="fig" src="bodifi-v1-clean-4-science.jpg" alt="The It's science section with a statistic and a bar chart" loading="lazy">
+    <p class="cap">A plain sans-serif for the research so it reads as separate from the brand voice.</p>
+    <img class="fig" src="bodifi-v1-clean-6-testimonials.jpg" alt="Three placeholder member quotes under the heading A little more like yourself" loading="lazy">
+    <p class="cap">These member quotes are placeholders, not real members.</p>
+    <img class="fig" src="bodifi-v1-clean-7-memberships.jpg" alt="Three membership cards: Move, Move Up and Move plus restore" loading="lazy">
+    <p class="cap">Calm blue for the membership menu. The cards described feelings more than what you get.</p>
+  </div></div>
+
+  <div class="cs-sec"><h3>05 · How I tested</h3><div>
+    <p>My mentor, Brother Memmott, helped me shape the test. Define the <b>job to be done</b> (can someone figure out what's offered and get started?), give the tester a scenario with a character's background and a task, and never give instructions. Good design is “ready to hand”: you just get your job done without noticing the website.</p>
+    <div class="note"><b>The scenario</b>You've been feeling run down and anxious lately. A friend mentioned that working out helps them, and you're curious whether a gym could be part of how you take care of your mental health. You're not looking to bulk up or train for anything. You just want something that makes you feel better. You land on Bodifi's website to see if it could be a fit.</div>
+    <p><b>Task:</b> find out whether Bodifi offers anything that supports mental wellbeing, and figure out how you'd get started with a first visit or trial.</p>
+    <p>I ran moderated, think-aloud sessions with three people and watched for four things:</p>
+    <ul>
+      <li>Do they find the mental health content without hints?</li>
+      <li>Does the language feel welcoming or intimidating?</li>
+      <li>Can they find the sign-up or trial path in a reasonable time?</li>
+      <li>Where do they hesitate, backtrack or say “I'm not sure what this means”?</li>
+    </ul>
+    <h4>My predictions before testing</h4>
+    <ol>
+      <li>The site will be easy to scroll, and the mental health theme will be clear.</li>
+      <li>Many users will stop once they reach the sign-up buttons.</li>
+      <li>Most users will wonder why the carousel can't be swiped (it pauses on hover).</li>
+      <li>Users may not read much of the smaller text.</li>
+    </ol>
+  </div></div>
+
+  <div class="cs-sec"><h3>06 · What happened</h3><div>
+    <p>All three participants agreed to be named.</p>
+    <h4>Mack</h4>
+    <ul>
+      <li>Tried to swipe the carousel and couldn't.</li>
+      <li>Liked the numbers and stats.</li>
+      <li>Scrolled past most of the page.</li>
+    </ul>
+    <div class="note"><b>Mack</b>“I want to find out more about the concrete things that are offered at this gym… I want a detailed list.”</div>
+    <div class="note"><b>Mack</b>“I'm not gonna make a payment like this unless I know exactly what value I'm getting.”</div>
+    <h4>Calvin</h4>
+    <ul>
+      <li>The “Come on in today” and “Location” buttons jumped to the bottom of the page. This was the biggest friction of the sessions.</li>
+      <li>Wasn't sure how to schedule, and went back to the menu bar a lot.</li>
+      <li>Wanted to know what each monthly membership includes, and wanted a mock sign-up.</li>
+      <li>Read only about half of the text. The percentages made the site more credible.</li>
+      <li>Liked the Calm section and found “How do you want to feel?” helpful, but didn't notice it right away.</li>
+      <li>Felt some photos reflected only one group of people.</li>
+    </ul>
+    <div class="note"><b>Calvin, on the carousel</b>“I want to do red light, take me red light.”</div>
+    <h4>Alaina</h4>
+    <ul>
+      <li>Scrolled the whole page with the arrow keys and read along.</li>
+      <li>Felt the theme clearly communicated mental health, and related to it personally.</li>
+      <li>Liked the interactive pieces like “How do you want to feel?”</li>
+      <li>Clicked “Rexburg” and it didn't work.</li>
+      <li>The only one who clicked “Ask about this option”. She wanted a <b>soft sell</b>: time to see why it's worth it before seeing the price.</li>
+    </ul>
+  </div></div>
+
+  <div class="cs-sec"><h3>07 · Patterns</h3><div>
+    <p>I kept testing until the same problems kept showing up. Six patterns held across people:</p>
+    <table class="stack"><thead><tr><th>Pattern</th><th>What I saw</th></tr></thead><tbody>
+      <tr><td><b>The value isn't concrete</b></td><td>All three wanted to know plainly what the gym has and what each membership includes. The mental health theme came through, but the offer didn't.</td></tr>
+      <tr><td><b>The carousel works against people</b></td><td>Two of three tried to swipe it.</td></tr>
+      <tr><td><b>Broken or unclear buttons</b></td><td>“Come on in today”, “Location” and “Rexburg” didn't go where people expected.</td></tr>
+      <tr><td><b>People skim</b></td><td>Small text and long copy got skipped. Numbers and interactive pieces held attention.</td></tr>
+      <tr><td><b>The photos need to show more people</b></td><td>Two photo sets felt like they were for one kind of person.</td></tr>
+      <tr><td><b>The emotional framing works</b></td><td>The Calm and “How do you want to feel?” sections landed well, but need more visibility.</td></tr>
+    </tbody></table>
+    <h4>Predictions vs. what happened</h4>
+    <table class="stack"><thead><tr><th>Prediction</th><th>What happened</th></tr></thead><tbody>
+      <tr><td>The theme will be clear</td><td><b>Right.</b> The mental health theme read clearly.</td></tr>
+      <tr><td>Users will stop at the sign-up buttons</td><td><b>Different.</b> They stopped <em>before</em> sign-up, because the value wasn't clear and the buttons were broken.</td></tr>
+      <tr><td>The carousel will confuse people</td><td><b>Right.</b> Two of three tried to swipe it.</td></tr>
+      <tr><td>Small text will get skipped</td><td><b>Right.</b></td></tr>
+    </tbody></table>
+    <div class="note"><b>A twist</b>The original Bodifi site is plain about what the gym has and what it costs. My version 1 led with feelings, and testers kept asking for exactly what the original already did well: a clear list of amenities and what each membership includes. Version 2 needs both: the emotional framing for The Resetter <em>and</em> the concrete value the original states.</div>
+  </div></div>
+
+  <div class="cs-sec"><h3>08 · What I learned</h3><div>
+    <p>This was my first time ever doing user testing. My main takeaways:</p>
+    <ul>
+      <li><b>Humans are weird, in the best way.</b> Each person used my page differently than I expected. One swiped, one used the arrow keys, one kept going back to the menu. I have to design for what users actually do, not for what I do or what I think they'll do.</li>
+      <li><b>It's very iterative.</b> I wanted to fix everything between sessions because I was learning so much from each one.</li>
+      <li><b>Keep testing until patterns show up.</b> More sessions helped me see which friction was consistent and which was one person's quirk. For me, the <b>CTA buttons</b> and the <b>carousel</b> were the main problems.</li>
+    </ul>
+    <div class="note"><b>My biggest insight</b>UX makes room for UI to matter. I spent a lot of time on a carefully reasoned design system. But because the experience had so much friction, the visual design never got a chance to convert anyone. People couldn't navigate the page or see the value up front.</div>
+  </div></div>
+
+  <div class="cs-sec"><h3>09 · What I'll change</h3><div>
+    <table class="stack"><thead><tr><th>What testers did</th><th>What I'll change</th></tr></thead><tbody>
+      <tr><td>Tried to swipe the carousel and asked for a detailed list</td><td>Replace the carousel with a plain, skimmable list of amenities</td></tr>
+      <tr><td>Hit buttons that jumped to the bottom or didn't work</td><td>Fix every button so each one goes where it says</td></tr>
+      <tr><td>Weren't sure what “Come on in today” does</td><td>Use clearer calls to action like “Day pass” and “Class schedule”</td></tr>
+      <tr><td>Asked what each membership includes</td><td>Show exactly what each plan includes, and add a mock sign-up flow</td></tr>
+      <tr><td>Wanted to see the value before the price</td><td>Add a soft sell ahead of the pricing</td></tr>
+      <tr><td>Didn't notice “How do you want to feel?” right away</td><td>Make it more prominent</td></tr>
+      <tr><td>Felt the photos showed one group of people</td><td>Use photos that represent more ages and kinds of people</td></tr>
+      <tr><td>Skipped long or small text</td><td>Cut and simplify copy, and lean on numbers and visuals</td></tr>
+    </tbody></table>
+  </div></div>
+
+  <div class="cs-sec"><h3>10 · What's next</h3><div>
+    <p>The Figma Make file for version 1 was lost, so instead of patching it I'm rebuilding the whole landing page with Claude and Figma, applying everything from testing. Then I'll test again with new participants to see whether the friction points are gone.</p>
+    <div class="note"><b>Where this stands</b>Version 2 isn't built yet, and I haven't retested. This case study shows version 1, the testing, the findings and the plan. I'll update it with version 2 and its results.</div>
+  </div></div>
+
+  <div class="cs-sec"><h3>11 · Behind the work</h3><div>
+    <p>Tools: Figma Make, Figma, Claude (Anthropic’s AI), Canva and Google Docs.</p>
+    <p><a href="https://www.bodifi.com/idaho-falls/" target="_blank" rel="noopener noreferrer">Original Bodifi site ↗</a><br><a href="https://scrum-plus-98648248.figma.site/#top" target="_blank" rel="noopener noreferrer">My version 1 ↗</a><br><a href="https://docs.google.com/document/d/12Pe0zeDK-qB8Hx9DvNgJF4r4kl1JjFq1fcipbSYz_F8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Test plan and session notes ↗</a><br><a href="https://canva.link/b1nmzdwi9mg0lny" target="_blank" rel="noopener noreferrer">Design rationale ↗</a><br><a href="https://www.figma.com/design/0YwlupPkJs1aDet4COdkea/User-Testing-for-Bodifi-redesign?node-id=3-3" target="_blank" rel="noopener noreferrer">Wireframe and user flow ↗</a></p>
+  </div></div>
+  <p style="text-align:center;margin:28px auto 0;font-size:20px;color:var(--sub)">Thank you for viewing!</p>
+  <div class="next"><a class="back mono" href="#case-grandpa">← PonyTracker</a><a class="back mono" href="#case-beautiful-minds">Next: Beautiful Minds →</a></div>
+</div></div></section>
 <section class="view" data-view="case-beautiful-minds"><div class="band"><div class="wrap">
   <a class="back mono" href="#projects">← All projects</a>
   <p class="label mono">Ad campaign · Thrive Causemetics</p>
@@ -446,6 +623,7 @@ th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:v
 <script>
 {
 const work=[
+ {id:'case-bodifi',kind:'Class project',title:'Bodifi Gym Website Redesign',hook:'A landing page for people who work out for their mental health, and my first usability tests.',role:'UX designer',tags:['Usability testing','UX research','Archetypes'],img:'bodifi-v1-clean-1-hero.jpg',alt:'Version 1 of the Bodifi landing page: a group fitness class with the headline A healthier MIND starts with MOVEMENT'},
  {id:'case-beautiful-minds',kind:'Ad campaign',title:'Beautiful Minds',hook:'A poster campaign for Thrive Causemetics: beauty is bigger.',role:'Designer',tags:['Ad campaign','Mixed media','Photography'],cta:'View ad campaign',img:'thumb-beautiful-minds.jpg',alt:'Beautiful Minds posters of line-drawn faces with fruit and objects flowing from the mind, pasted on a wall'},
  {id:'case-grandpa',kind:'Real client',title:'User Experience for PonyTracker',hook:'A UX audit and redesign for my grandpa\'s equine management software.',role:'UX/UI designer',tags:['UX audit','Visual design','Heuristics'],img:'thumb-ponytracker.svg',alt:'PonyTracker redesign headline: Because you care'},
  {hidden:true,id:'case-portfolio',kind:'Course project',title:'Personal Portfolio',hook:'Researching, branding, building and testing this site.',role:'UX designer',tags:['Usability testing','Branding','AI-assisted build'],img:'brand-directions.jpg',alt:'Ten early brand directions for the portfolio, from Field Journal and Golden Hour to Type Lab'}

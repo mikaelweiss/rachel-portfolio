@@ -55,3 +55,10 @@ To swap it, export a new PDF and ask Claude to replace it.
 - LinkedIn goes to `linkedin.com/in/rachel-weiss23`. Your old site used `rachel-weiss-701500346`.
 - "Every text color passes WCAG AA" (Personal Portfolio). The tiny, light labels beside your name are decorative but would not pass, so you may want to reword it.
 - The "20+ directions", "19 real portfolios" and "3 industry professionals, 5 friends and family" numbers.
+
+## Bodifi case study
+
+- **Before screenshot:** add one of the original bodifi.com to replace the "to add" box in "01 · The original site" (save it as `public/bodifi-original.jpg`).
+- **Retest and version 2:** the page says version 2 isn't built and no retest has happened. Update "10 · What's next" once they exist.
+- **Andrew Hair's feedback:** decide whether to cut any sections.
+- **Source files:** `BODIFI-CASE-STUDY.md` and the Figma Make brief are not committed (they hold your notes and tester names).
