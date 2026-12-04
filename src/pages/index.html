@@ -77,14 +77,14 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .tag{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px}.tag+.tag::before{content:"·";margin:0 8px}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
-.wrap.aboutflow{max-width:1040px}.aboutflow p{max-width:none}
+.wrap.aboutflow{max-width:1040px}.aboutflow p{max-width:none;display:flow-root}
 .aboutflow::after{content:"";display:block;clear:both}
 .aboutflow>.photo{float:left;width:38%;margin:0 clamp(24px,5vw,64px) 28px 0}
 @media(max-width:760px){.aboutflow>.photo{float:none;width:100%;margin:0 0 24px}}
 .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:0;background:var(--card)}
-.scrap{float:right;width:clamp(120px,24%,180px);aspect-ratio:1/1;object-fit:cover;background:#fff;padding:6px;margin:4px 0 14px 22px;box-shadow:0 4px 12px rgb(42 38 34 / .22);transform:rotate(3deg)}
-.scrap.l{float:left;margin:4px 22px 14px 0;transform:rotate(-3.5deg)}
-.scrap.w{aspect-ratio:3/2;width:clamp(150px,30%,230px)}
+.scrap{clear:right;float:right;width:clamp(100px,16%,140px);aspect-ratio:1/1;object-fit:cover;background:#fff;padding:6px;margin:4px 0 14px 22px;box-shadow:0 4px 12px rgb(42 38 34 / .22);transform:rotate(3deg)}
+.scrap.l{clear:left;float:left;margin:4px 22px 14px 0;transform:rotate(-3.5deg)}
+.scrap.w{aspect-ratio:3/2;width:clamp(130px,22%,190px)}
 .about .facts{clear:both}
 @media(max-width:600px){.scrap{width:116px;margin-left:14px}.scrap.l{margin-right:14px}.scrap.w{width:140px}}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
@@ -584,10 +584,17 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   <p>I'm a mountain girl from Wyoming, and I'm happiest outside with a big view in front of&nbsp;me.</p>
     <p>I'm curious about people: how they think, what they notice and what makes them feel at&nbsp;home. That curiosity is where my design starts, but here is a bit more about&nbsp;me!</p>
   <div class="sec-head" style="margin:26px 0 14px;border-top:0;padding-top:0"><h2><span class="xband">A little more about me</span></h2></div>
-    <p>The mountains are home. Hiking, caving or climbing is how I reset, and an adventure with good people is my favorite kind of&nbsp;day!</p>
-    <p><img class="scrap" src="about-tetons.jpg" width="180" height="180" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her" style="object-position:30% 40%">I'm the oldest of 11 kids, so I learned lots of communication skills from a very young age. I'm super passionate about communication and team&nbsp;synergy.</p>
-    <p><img class="scrap l w" src="about-family.jpg" width="230" height="153" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">I played college basketball in Oregon, where I learned that a team is at its best when everyone knows their role and trusts each other. I love being the person who helps people understand each other and do great things&nbsp;together.</p>
-    <p><img class="scrap" src="about-cave.jpg" width="180" height="180" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark" style="object-position:60% 40%;transform:rotate(-2.5deg)">I LOVE to learn!! I am currently a student at BYUI and I am loving it. Learning how to learn and learn well is something I am consistently trying to apply to my&nbsp;life!</p>
+    <img style="transform:rotate(3deg);object-position:30% 40%" class="scrap" src="about-tetons.jpg" width="180" height="180" loading="lazy" alt="Rachel laughing with her hands up, as if holding up a jagged mountain range behind her">
+  <p>The mountains are home. Hiking, caving or climbing is how I reset, and an adventure with good people is my favorite kind of&nbsp;day!</p>
+
+  <img style="transform:rotate(-3deg)" class="scrap w" src="about-family.jpg" width="230" height="153" loading="lazy" alt="Rachel with her big family, standing together on a mountainside above a lake">
+  <p>I'm the oldest of 11 kids, so I learned lots of communication skills from a very young age. I'm super passionate about communication and team&nbsp;synergy.</p>
+
+  <img style="transform:rotate(2.5deg);object-position:68% 58%" class="scrap l" src="about-study.jpg" width="180" height="180" loading="lazy" alt="Rachel lying on a classroom table with her feet up, holding a drawing board over her face to sketch">
+  <img style="transform:rotate(2.5deg);object-position:60% 40%" class="scrap" src="about-cave.jpg" width="180" height="180" loading="lazy" alt="Rachel smiling in a blue helmet with a headlamp, caving in the dark">
+  <p>I played college basketball in Oregon, where I learned that a team is at its best when everyone knows their role and trusts each other. I love being the person who helps people understand each other and do great things&nbsp;together.</p>
+
+  <p>I LOVE to learn!! I am currently a student at BYUI and I am loving it. Learning how to learn and learn well is something I am consistently trying to apply to my&nbsp;life!</p>
 </div></div></section>
 
 <!-- CONTACT (with resume) -->
