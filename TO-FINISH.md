@@ -16,11 +16,17 @@ Write your answer under each item, then give this file back to Claude.
    -
 6. **Personal Portfolio, screenshots.** The desktop and phone images show the older design (old menu, and the desktop one is the first image on the page).
    -
-7. **Résumé section, school names and dates** (both say "School and dates to add").
-   - UX/UI and graphic design:
-   - Psychology:
-8. **Résumé section, experience.** The page has no experience section, and a draft note says "Rachel to add schools, dates and experience."
-   -
+
+## Check your résumé PDF before publishing
+
+The résumé page now shows your new PDF (`public/Rachel-Weiss-Resume.pdf`, picture in `public/resume-page.jpg`). Publishing makes both public.
+
+- It shows your **phone number** (307) 226-5180.
+- It uses **evergreensunshine@icloud.com**, but the site uses rach.mountains23@gmail.com.
+- Spelling: "Diretd" → Directed, "Manger" → Manager, "Janruary" → January, "MetaBuisness" → Meta Business.
+- "led out" → led.
+
+To swap it, export a new PDF and ask Claude to replace both files.
 
 ## Check your résumé PDF before publishing
 
