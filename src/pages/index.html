@@ -56,7 +56,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .intro .big{max-width:22ch;margin-inline:auto}
 .big{text-wrap:balance;font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
 .xband{display:inline-block;line-height:1;padding:.08em 0 .12em;background-image:linear-gradient(90deg,var(--g1),var(--g2));background-repeat:no-repeat;background-size:0 0}
-.mark{background-image:linear-gradient(90deg,var(--g1),var(--o));background-repeat:no-repeat;background-position:0 88%;background-size:100% 42%;padding:0 3px;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark{background-image:linear-gradient(90deg,var(--g1),var(--o));background-repeat:no-repeat;background-position:0 88%;background-size:100% 42%;padding:0;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:0;font-weight:500;text-decoration:none;font-size:16px}
 .btn.s{border:1.5px solid var(--ink);background:var(--card)}
@@ -632,7 +632,7 @@ function drawSpec(){
  rows.forEach((t,i)=>{
   const base=Math.round(padT+i*rowH+cap),xy=base-xh,cy=base-cap,dy=base+desc;
   (cv._bands=i?cv._bands:[]).push([xy,base]);
-  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);c.fillStyle=grad(c,0,W);c.fillRect(bx,xy,(W-bx)*prog,xh);
+  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);const ex=c.measureText(t).actualBoundingBoxRight;c.fillStyle=grad(c,0,ex);c.fillRect(bx,xy,(ex-bx)*prog,xh);
   hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
   c.font='700 '+fs+'px "Instrument Sans"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
   if(wide){c.font='300 8px "Instrument Sans"';c.textAlign='right';c.textBaseline='bottom';
