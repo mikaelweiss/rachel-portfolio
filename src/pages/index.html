@@ -76,6 +76,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .tags{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:6px;color:var(--sub)}
 .tag{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px}.tag+.tag::before{content:"·";margin:0 8px}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:8px;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
+.view.workonly .hero{display:none}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
 .aboutflow p{max-width:none;display:flow-root}.aboutflow>p{max-width:800px}
 .aboutflow::after{content:"";display:block;clear:both}
@@ -186,7 +187,7 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Rachel Weiss, home"><canvas class="rwmark" data-h="34" aria-hidden="true"></canvas><span>Rachel Weiss</span></a>
     <nav aria-label="Main"><ul>
-      <li><a class="mono" href="#home">Work</a></li>
+      <li><a class="mono" href="#work">Work</a></li>
       <li><a class="mono" href="#about">About</a></li>
       <li><a class="mono" href="#contact">Contact</a></li>
     </ul></nav>
@@ -668,22 +669,24 @@ const toResume=()=>document.getElementById('resume').scrollIntoView({behavior:re
 function route(){
  const h=(location.hash||'#home').slice(1);
  let v=h==='resume'?'contact':(views.find(s=>s.dataset.view===h)?h:'home');
+ const workOnly=h==='work'||h==='projects';
+ document.querySelector('[data-view="home"]').classList.toggle('workonly',workOnly);
  views.forEach(s=>s.classList.toggle('on',s.dataset.view===v));
- const sect=v.startsWith('case-')?'home':v;
+ const sect=workOnly||v.startsWith('case-')?'work':v;
  navA.forEach(a=>a.getAttribute('href')==='#'+sect?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.getElementById('contact-band').style.display=(v==='contact'||v==='about')?'none':'';
- if(h==='resume'){requestAnimationFrame(toResume);}else if(h==='projects'||h==='work'){requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView());}else{window.scrollTo(0,0);}
+ if(h==='resume'){requestAnimationFrame(toResume);}else{window.scrollTo(0,0);}
  document.querySelectorAll('video').forEach(m=>{if(!m.offsetParent){m.pause();return;}if(reduce)m.controls=true;else m.play().catch(()=>{m.controls=true;});});
  const titles={home:'Rachel Weiss · UX Designer',about:'About · Rachel Weiss',contact:'Contact and resume · Rachel Weiss'};
- document.title=titles[v]||(document.querySelector('[data-view="'+v+'"] h2')?.textContent+' · Rachel Weiss');
+ document.title=workOnly?'Work · Rachel Weiss':titles[v]||(document.querySelector('[data-view="'+v+'"] h2')?.textContent+' · Rachel Weiss');
  requestAnimationFrame(drawAll);
- if(v==='home'&&ready&&typeof intro==='function'&&routed){intro();markSwipe();}
+ if(v==='home'&&!workOnly&&ready&&typeof intro==='function'&&routed){intro();markSwipe();}
  if(ready&&document.querySelector('.view.on .xband'))requestAnimationFrame(()=>xbSwipe());
  routed=true;
 }
 window.addEventListener('hashchange',route);
-document.querySelectorAll('a[href="#resume"],a[href="#projects"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
-document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',e=>{if(location.hash==='#home'){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}}));
+document.querySelectorAll('a[href="#resume"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
+document.querySelectorAll('a[href="#home"],a[href="#work"]').forEach(a=>a.addEventListener('click',e=>{if(location.hash===a.getAttribute('href')){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'})));
 const stepBtns=[...document.querySelectorAll('[data-go]')],stepOl=document.querySelector('.steps'),slider=document.querySelector('.slider');
 const stepOrder=['pp-research','pp-define','pp-brand','pp-build','pp-test'].map(id=>[document.getElementById(id),stepBtns.findIndex(b=>b.dataset.go===id)]);
