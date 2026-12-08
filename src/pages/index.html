@@ -683,6 +683,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 document.querySelectorAll('a[href="#resume"],a[href="#projects"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(location.hash===h){e.preventDefault();document.getElementById(h.slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'});}}));
+document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',e=>{if(location.hash==='#home'){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth'})));
 const stepBtns=[...document.querySelectorAll('[data-go]')],stepOl=document.querySelector('.steps'),slider=document.querySelector('.slider');
 const stepOrder=['pp-research','pp-define','pp-brand','pp-build','pp-test'].map(id=>[document.getElementById(id),stepBtns.findIndex(b=>b.dataset.go===id)]);
