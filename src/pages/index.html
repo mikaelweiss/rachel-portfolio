@@ -706,17 +706,15 @@ specBox.addEventListener('click',()=>{if(ready&&prog>=1)intro(0,1900);});
 if(markEl)markEl.addEventListener('click',()=>{if(ready&&markP>=1)markSwipe(0,1300);});
 const bandHit={el:null};
 function inBand(e){
- const t=e.target;let el,y0,y1;
+ const t=e.target;
  const r=o=>o.getBoundingClientRect();
- if(t.id==='spec'){el=t;const y=e.clientY-r(t).top;return (t._bands||[]).some(b=>y>=b[0]&&y<=b[1])?['spec',el]:null;}
  if(t.matches&&t.matches('canvas.rwmark')){const y=e.clientY-r(t).top;return t._band&&y>=t._band[0]&&y<=t._band[1]?['cv',t]:null;}
  const xb=t.closest&&t.closest('.xband');if(xb){const y=e.clientY-r(xb).top;return xb._band&&y>=xb._band[0]&&y<=xb._band[1]?['xb',xb]:null;}
  const mk=t.closest&&t.closest('.big .mark');if(mk){for(const q of mk.getClientRects()){if(e.clientX<q.left||e.clientX>q.right)continue;const y=e.clientY-q.top,h=q.height;if(y>=h*.5&&y<=h*.94)return['mark',mk];}return null;}
  return null;}
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!ready)return;const hit=inBand(e);const el=hit&&hit[1];
  if(el&&el!==bandHit.el){
-  if(hit[0]==='spec'){if(prog>=1)intro(0,1900);}
-  else if(hit[0]==='mark'){if(markP>=1)markSwipe(0,1300);}
+  if(hit[0]==='mark'){if(markP>=1)markSwipe(0,1300);}
   else if(hit[0]==='xb'){if(xbP>=1)xbSwipe(900);}
   else swipeCv(el,drawRwOne,700);}
  bandHit.el=el||null;});
