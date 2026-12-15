@@ -48,7 +48,9 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .band{padding:clamp(36px,6vw,88px) 0}
 .hero{padding-top:clamp(28px,5vw,64px)}
 .spec{position:relative;width:100%;height:clamp(150px,22vw,300px)}
-.spec canvas{position:absolute;inset:0;width:100%;height:100%}
+.spec canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.spec::before,.spec::after{content:"";position:absolute;left:50%;margin-left:-50vw;width:100vw;background:linear-gradient(90deg,var(--g1),var(--g2));transform-origin:0 0;transform:scaleX(var(--bp,1));pointer-events:none}
+.spec::before{top:var(--b0t,0);height:var(--b0h,0)}.spec::after{top:var(--b1t,0);height:var(--b1h,0)}
 .legend{display:none;gap:12px;flex-wrap:wrap;font-size:8px;color:#A89F95;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:16px;border-top:1px solid #CFC7BD}
@@ -630,8 +632,8 @@ function drawSpec(){
  const cap=c.measureText('H').actualBoundingBoxAscent,xh=c.measureText('x').actualBoundingBoxAscent,desc=c.measureText('g').actualBoundingBoxDescent;
  rows.forEach((t,i)=>{
   const base=Math.round(padT+i*rowH+cap),xy=base-xh,cy=base-cap,dy=base+desc;
-  (cv._bands=i?cv._bands:[]).push([xy,dy]);
-  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);const ex=c.measureText(t).actualBoundingBoxRight;c.fillStyle=grad(c,0,ex);c.fillRect(bx,xy,(ex-bx)*prog,dy-xy);
+  (cv._bands=i?cv._bands:[]).push([xy,base]);
+  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);box.style.setProperty('--b'+i+'t',xy.toFixed(1)+'px');box.style.setProperty('--b'+i+'h',(base-xy).toFixed(1)+'px');box.style.setProperty('--bp',prog.toFixed(4));
   hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
   c.font='700 '+fs+'px "Instrument Sans"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
 
@@ -648,7 +650,7 @@ function drawRwOne(cv){
  cv.width=tw*d;cv.height=H*d;cv.style.width=tw+'px';cv.style.height=H+'px';
  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,tw,H);c.font=mc.font;
  const base=Math.round(H/2+cap/2);
- cv._band=[base-xh,base+dsc];const x0=Math.max(0,1-mc.measureText('R').actualBoundingBoxLeft);c.fillStyle=grad(c,0,tw);c.fillRect(x0,base-xh,(tw-x0)*(cv._p??1),xh+dsc);
+ cv._band=[base-xh,base];const x0=Math.max(0,1-mc.measureText('R').actualBoundingBoxLeft);c.fillStyle=grad(c,0,tw);c.fillRect(x0,base-xh,(tw-x0)*(cv._p??1),xh);
  c.fillStyle=css('--ink');c.textBaseline='alphabetic';c.fillText('Rw',1,base);}
 }
 function swipeCv(cv,draw,D=900){if(reduce||!ready||(cv._p??1)<1)return;cancelAnimationFrame(cv._a);cv._p=0;draw(cv);const t0=performance.now();const st=now=>{const t=Math.min(1,(now-t0)/D);cv._p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;draw(cv);if(t<1)cv._a=requestAnimationFrame(st);};cv._a=requestAnimationFrame(st);}
@@ -695,7 +697,7 @@ for(const el of document.querySelectorAll('main p,main li:not(:has(*)),main dd,m
 const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(a&&e.detail>0)a.blur();});
 let markP=reduce?1:0,markAnim=0;
-function drawMark(){if(!markEl||!markEl.offsetParent)return;const el=markEl,cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);let pr=el.querySelector('.bl');if(!pr){pr=document.createElement('span');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);}const base=pr.getBoundingClientRect().top-el.getBoundingClientRect().top;const mc=document.createElement('canvas').getContext('2d');mc.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;const xh=mc.measureText('x').actualBoundingBoxAscent,dc=mc.measureText('p').actualBoundingBoxDescent;el.style.backgroundPosition='0 '+(base-xh).toFixed(1)+'px';el.style.backgroundSize=(markP*100).toFixed(2)+'% '+(xh+dc).toFixed(1)+'px';}
+function drawMark(){if(!markEl||!markEl.offsetParent)return;const el=markEl,cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);let pr=el.querySelector('.bl');if(!pr){pr=document.createElement('span');pr.className='bl';pr.setAttribute('aria-hidden','true');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(pr);}const base=pr.getBoundingClientRect().top-el.getBoundingClientRect().top;const mc=document.createElement('canvas').getContext('2d');mc.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;const xh=mc.measureText('x').actualBoundingBoxAscent,dc=mc.measureText('p').actualBoundingBoxDescent;el.style.backgroundPosition='0 '+(base-xh).toFixed(1)+'px';el.style.backgroundSize=(markP*100).toFixed(2)+'% '+xh.toFixed(1)+'px';}
 function markSwipe(delay=250,D=1700){if(reduce){markP=1;drawMark();return;}cancelAnimationFrame(markAnim);markP=0;drawMark();const t0=performance.now()+delay;const st=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D));markP=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;drawMark();if(t<1)markAnim=requestAnimationFrame(st);};markAnim=requestAnimationFrame(st);}
 function intro(delay=250,D=2300){if(reduce){prog=1;drawAll();return;}cancelAnimationFrame(anim);prog=0;drawSpec();const t0=performance.now()+delay;const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D));prog=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;drawSpec();if(t<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
 route();
