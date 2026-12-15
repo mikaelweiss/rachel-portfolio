@@ -201,7 +201,6 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   <div class="wrap hero">
     <h1 class="sr">Rachel Weiss, UX designer</h1>
     <div class="spec"><canvas id="spec" role="img" aria-label="The name Rachel Weiss set as a type specimen, with cap height, x-height, baseline and descender lines and an orange gradient filling the x-height."></canvas></div>
-    <div class="legend mono" aria-hidden="true"><span><i style="border-top-style:dotted"></i>cap height</span><span><i style="border-top-style:dashed"></i>x-height</span><span><i></i>baseline</span><span><i style="border-top-style:dotted"></i>descender</span></div>
     <div class="intro">
       <p class="big">Obsessed with letters, and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
     </div>
@@ -635,8 +634,7 @@ function drawSpec(){
   const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);const ex=c.measureText(t).actualBoundingBoxRight;c.fillStyle=grad(c,0,ex);c.fillRect(bx,xy,(ex-bx)*prog,dy-xy);
   hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
   c.font='700 '+fs+'px "Instrument Sans"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
-  if(wide){c.font='300 8px "Instrument Sans"';c.textAlign='right';c.textBaseline='bottom';
-   c.fillStyle='#A89F95';c.fillText('cap height',W,cy-3);c.fillText('x-height',W,xy-3);c.fillText('descender',W,dy-3);c.fillStyle='rgba(42,38,34,.45)';c.fillText('baseline',W,base-3);c.textAlign='left';}
+
  });
 }
 function drawRw(){
