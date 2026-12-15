@@ -7,7 +7,7 @@
 <title>Rachel Weiss · UX Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Nunito:wght@300;400;700;800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, clear, confident but humble; a type nerd who cares about people.
    IDEA: a type specimen sheet. Her name is measured like a typeface.
@@ -180,6 +180,72 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
 .down{animation:nudge 1.4s ease-in-out infinite}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes nudge{50%{transform:translateY(5px)}}
+/* ---- type system (Instrument Sans text, Instrument Serif display accents, per-project themes) ---- */
+:root{--serif:"Instrument Serif",Georgia,serif;--disp:"Instrument Sans",system-ui,sans-serif;--dw:700;--acc:var(--o);--acc-ink:#B84A0E;--tint:#FFF1E6}
+body{font-feature-settings:"kern","liga","calt";text-rendering:optimizeLegibility;hanging-punctuation:first}
+.label,.ov dt,th,.note b,.stats span,.meta b{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px;font-weight:600}
+.stats b,.st{font-variant-numeric:tabular-nums}
+.intro>div{max-width:min(100%,19ch)}.intro .big{max-width:none;font-size:clamp(40px,7.2vw,100px);line-height:.98;letter-spacing:-.04em}
+.ser{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.02em;line-height:.8}
+.intro>div{max-width:none}.intro-sub{max-width:30ch;margin:26px auto 0;text-align:center;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--sub)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.015em;line-height:.98}
+.card .tags{display:none}
+.card .hook{font-size:17px}
+/* project themes */
+[data-view=case-bodifi]{--bg:#FAF8F3;--ink:#14080E;--acc:#3A86FF;--acc-ink:#1D5FD6;--tint:#E7EDF4;--g1:#3A86FF;--g2:#3A86FF;--disp:"Nunito",system-ui,sans-serif;--dw:800;--edge:#C9D3E0;--line:#E3E6EA;background:var(--bg)}
+[data-view=case-beautiful-minds]{--disp:"Montserrat",system-ui,sans-serif;--dw:800;--acc:#2A2622;--acc-ink:#2A2622;--tint:#F1EFEC}
+[data-view=case-grandpa]{--acc:#C934A2;--acc-ink:#A8257F;--tint:#FBE9F5;--g1:#C934A2;--g2:#E05AB9}
+[data-view^=case-] .cs-title,[data-view^=case-] .cs-sec>h3,[data-view^=case-] .pull,[data-view^=case-] .crs .n,[data-view^=case-] .tester h4,[data-view^=case-] .pat .st,[data-view^=case-] .proc{font-family:var(--disp)}
+[data-view^=case-] .cs-title{font-weight:var(--dw);font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.04em;margin-top:8px}
+[data-view=case-beautiful-minds] .cs-title{text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(38px,6.4vw,92px)}
+[data-view^=case-] .cs-sec>h3{font-weight:var(--dw)}
+[data-view^=case-] .label{color:var(--acc-ink)}
+[data-view^=case-] .note{border-left-color:var(--acc)}
+[data-view^=case-] .stats div,[data-view^=case-] .ov{border-top-color:var(--acc)}
+[data-view^=case-] .cs-sec{padding:clamp(40px,6vw,72px) 0}
+/* challenge / approach / result */
+.crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.4vw,48px);margin:6px 0 clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line)}
+.crs>div{display:flex;flex-direction:column;gap:10px}
+.crs .n{font-weight:var(--dw);font-size:clamp(34px,4.4vw,60px);line-height:.95;letter-spacing:-.04em;color:var(--acc-ink)}
+.crs h4{margin:6px 0 0;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--sub)}
+.crs p{margin:0;font-size:18px;line-height:1.45}
+@media(max-width:760px){.crs{grid-template-columns:1fr}.crs .n{font-size:40px}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:clamp(28px,4vw,44px) 0 20px;padding:0}
+.proc li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--bg);font-weight:800;font-size:clamp(14px,1.6vw,19px);text-align:center}
+@media(max-width:700px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* type and color block */
+.tc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin:34px 0;padding:clamp(20px,3vw,32px);background:var(--tint);border-radius:var(--r)}
+.tc-k{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--acc-ink);margin-bottom:10px}
+.tc-type{display:flex;flex-direction:column;gap:4px;font-family:"Nunito",sans-serif}
+.tc-aa{font-size:clamp(84px,11vw,150px);line-height:.9;font-weight:300;letter-spacing:-.03em}
+.tc-type b{font-size:26px;font-weight:800}.tc-w{font-family:"Instrument Sans",sans-serif;font-size:13px;color:var(--sub)}
+.tc-sample{display:flex;flex-direction:column;margin:12px 0 0;font-size:clamp(20px,2.4vw,28px);line-height:1.1}
+.tc-sample span:first-child{font-size:1.9em;letter-spacing:-.01em}
+.tc-sw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc-sw li{display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;padding:12px;border-radius:var(--r);font-size:12.5px}
+.tc-sw b{font-size:15px;font-weight:700;margin-bottom:2px}
+.tc-why{grid-column:1/-1;margin:0;max-width:64ch;font-size:16px;line-height:1.5}
+@media(max-width:700px){.tc{grid-template-columns:1fr}}
+/* pull quotes */
+.pull{margin:clamp(30px,4vw,52px) 0;padding:0;font-weight:var(--dw);font-size:clamp(32px,4.6vw,60px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.pull .pl{display:block;font:600 11.5px "Instrument Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:14px}
+.pull small{display:block;margin-top:18px;font:400 18px/1.5 "Instrument Sans",sans-serif;letter-spacing:0;color:var(--sub);max-width:44ch}
+/* testers and patterns */
+.testers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:20px 0}
+.tester{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.tester h4{margin:0;font-size:34px;line-height:1;font-weight:var(--dw);letter-spacing:-.02em}
+.tester ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.tester blockquote{margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:23px;line-height:1.15;color:var(--acc-ink)}
+.tester blockquote small{display:block;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 22px}
+.pat>div{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pat .st{font-size:clamp(34px,4vw,48px);line-height:1;font-weight:var(--dw);letter-spacing:-.04em;color:var(--acc-ink)}
+.pat b{font-size:17px;line-height:1.2}.pat p{margin:0;font-size:15px;line-height:1.45;color:var(--sub)}
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -203,9 +269,10 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   <div class="wrap hero">
     <h1 class="sr">Rachel Weiss, UX designer</h1>
     <div class="spec"><canvas id="spec" role="img" aria-label="The name Rachel Weiss set as a type specimen, with cap height, x-height, baseline and descender lines and an orange gradient filling the x-height."></canvas></div>
-    <div class="intro">
-      <p class="big">Obsessed with letters, and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
-    </div>
+    <div class="intro"><div>
+      <p class="big">Obsessed with <em class="ser">letters,</em> and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
+      <p class="intro-sub">UX designer. I research, design and test, and I pick type on&nbsp;purpose.</p>
+    </div></div>
   </div>
   <div class="band" id="projects" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
     <div class="sec-head"><h2>Work</h2><span class="label mono">Research · Design · Build</span></div>
@@ -322,6 +389,7 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
       <div class="note quiet"><b>Guiding principle</b>A page should be self-evident: visitors shouldn't have to stop and think about where to click.</div>
     </div>
   </div>
+  <div class="crs"><div><span class="n">Challenge</span><p>Visitors had to stop and think about where to click.</p></div><div><span class="n">Approach</span><p>I audited the live site page by page, using <em>Don’t Make Me Think</em> as my guide.</p></div><div><span class="n">Result</span><p>A warmer magenta redesign built around “Because you care,” with two obvious next steps.</p></div></div>
   <div class="cs-sec"><h3>01 · The audit</h3><div>
     <p>I walked through the live site page by page and marked every spot where a visitor might stop and think.</p>
     <table class="stack"><thead><tr><th>What I found</th><th>Why it matters</th><th>My recommendation</th></tr></thead><tbody>
@@ -365,6 +433,8 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
     </div>
   </div>
 
+  <ol class="proc" aria-label="Process"><li>Research</li><li>Define</li><li>Design</li><li>Test</li><li>Learn</li></ol>
+  <div class="crs"><div><span class="n">Challenge</span><p>Gym websites sell physical change. Many people go to manage stress and clear their head, and that message can feel intimidating or irrelevant to them.</p></div><div><span class="n">Approach</span><p>I whiteboarded jobs, pains and gains, defined one archetype, built version 1 and ran three think-aloud usability sessions.</p></div><div><span class="n">Result</span><p>UX friction kept the visual design from landing. The carousel and the buttons were the main problems, and version 2 fixes them.</p></div></div>
   <div class="cs-sec"><h3>01 · The original site</h3><div>
     <p>Bodifi's Idaho Falls page leads with performance language (“peak performance”, “Endurance. Strength. Mobility.”) and plainly lists its amenities and pricing. <b>Mental health is never mentioned.</b> That was the gap I designed&nbsp;for.</p>
     <div class="slot">Screenshot of the original Bodifi site: to add</div>
@@ -384,7 +454,7 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
 
   <div class="cs-sec"><h3>03 · The Mental Health Gym Goer</h3><div>
     <p>From that research I defined one archetype: <b>The Mental Health Gym Goer</b>, someone who exercises to escape the noise in their head, not their body. They want to feel clearer and calmer, with no pressure, judgment or comparison.</p>
-    <div class="note"><b>North star</b>Help me feel better, not look better.</div>
+    <blockquote class="pull"><span class="pl">North star</span>Help me feel better, not look better.</blockquote>
     <table class="stack"><thead><tr><th>Stage</th><th>What they feel or need</th></tr></thead><tbody>
       <tr><td><b>Arrive</b></td><td>Stressed, distracted, mentally busy, tired</td></tr>
       <tr><td><b>Move</b></td><td>Release stress, clear the mind, choose an activity without pressure</td></tr>
@@ -396,6 +466,11 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   <div class="cs-sec"><h3>04 · Version 1</h3><div>
     <figure class="vfig"><p class="cap">Goals, a first sketch and notes on soft color and rounded type.</p><img class="fig" src="bodifi-whiteboard-goals.jpg" alt="Whiteboard of goals and a sketch of the landing page, with the headline A healthier MIND starts with MOVEMENT, plus soft color and type notes" loading="lazy"></figure>
     <p>I built version 1 in Figma Make, with a reason behind every choice. Some held up. Some didn't.</p>
+    <div class="tc" role="group" aria-label="Type and color of my redesign">
+      <div class="tc-type"><span class="tc-k">My type</span><span class="tc-aa" aria-hidden="true">Aa</span><b>Nunito</b><span class="tc-w">Light 300 · Bold 700 · ExtraBold 800 · Black 900</span><p class="tc-sample"><span style="font-weight:300">MIND</span><span style="font-weight:800">starts with MOVEMENT</span></p></div>
+      <div class="tc-col"><span class="tc-k">My color</span><ul class="tc-sw"><li style="background:#3A86FF;color:#fff"><b>Blue</b>#3A86FF</li><li style="background:#FAF8F3;box-shadow:inset 0 0 0 1px #E4DDD3"><b>Warm white</b>#FAF8F3</li><li style="background:#14080E;color:#fff"><b>Ink</b>#14080E</li><li style="background:#8B9D83;color:#14080E"><b>Green</b>#8B9D83</li></ul></div>
+      <p class="tc-why">Soft color and rounded type were on my whiteboard from the start. Light weights carry the big words and heavy weights the small ones, so the page feels calm but still has a clear order. Green is grounding.</p>
+    </div>
     <figure class="vfig"><p class="cap">Lead with a feeling, not equipment.</p><img class="fig" src="bodifi-v1-1-hero.jpg" alt="Hero section of version 1 with my design notes in the margins" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">“How do you want to feel?” groups the gym by feeling, not workout.</p><img class="fig" src="bodifi-v1-clean-2-how-do-you-want-to-feel.jpg" alt="How do you want to feel: four cards, Recharged, Calm, Clear-headed and Connected" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">The amenities carousel. The wording focuses on recovery and restoring, to sit in the middle between “gym bro” and mental health only. Green is grounding, and I meant the carousel to keep things moving gently. Testing proved me wrong.</p><img class="fig" src="bodifi-v1-3-amenities-carousel.jpg" alt="The Move, then restore amenities carousel with my design notes in the margins" loading="lazy"></figure>
@@ -413,38 +488,22 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
 
   <div class="cs-sec"><h3>06 · What happened</h3><div>
     <p>All three participants agreed to be named.</p>
-    <h4>Mack</h4>
-    <ul>
-      <li>Tried to swipe the carousel and couldn't.</li>
-      <li>Liked the numbers and stats.</li>
-    </ul>
-    <div class="note"><b>Mack</b>“I want to find out more about the concrete things that are offered at this gym… I want a detailed list.”</div>
-    <div class="note"><b>Mack</b>“I'm not gonna make a payment like this unless I know exactly what value I'm getting.”</div>
-    <h4>Calvin</h4>
-    <ul>
-      <li>“Come on in today” and “Location” jumped to the bottom of the page, the biggest friction of the sessions.</li>
-      <li>Wanted to know what each membership includes, and wanted a mock sign-up.</li>
-      <li>Read about half the text. The percentages made the site more credible.</li>
-      <li>Felt some photos showed only one group of people.</li>
-    </ul>
-    <div class="note"><b>Calvin, on the carousel</b>“I want to do red light, take me red light.”</div>
-    <h4>Alaina</h4>
-    <ul>
-      <li>Felt the theme clearly communicated mental health, and related to it personally.</li>
-      <li>Clicked “Rexburg” and it didn't work.</li>
-      <li>The only one to click “Ask about this option”. She wanted a <b>soft sell</b>: time to see why it's worth it before seeing the price.</li>
-    </ul>
+    <div class="testers">
+      <article class="tester"><h4>Mack</h4><ul><li>Tried to swipe the carousel and couldn't.</li><li>Liked the numbers and stats.</li></ul><blockquote>“I want to find out more about the concrete things that are offered at this gym… I want a detailed list.”</blockquote><blockquote>“I'm not gonna make a payment like this unless I know exactly what value I'm getting.”</blockquote></article>
+      <article class="tester"><h4>Calvin</h4><ul><li>“Come on in today” and “Location” jumped to the bottom of the page, the biggest friction of the sessions.</li><li>Wanted to know what each membership includes, and wanted a mock sign-up.</li><li>Read about half the text. The percentages made the site more credible.</li><li>Felt some photos showed only one group of people.</li></ul><blockquote><small>On the carousel</small>“I want to do red light, take me red light.”</blockquote></article>
+      <article class="tester"><h4>Alaina</h4><ul><li>Felt the theme clearly communicated mental health, and related to it personally.</li><li>Clicked “Rexburg” and it didn't work.</li><li>The only one to click “Ask about this option”. She wanted a <b>soft sell</b>: time to see why it's worth it before seeing the price.</li></ul></article>
+    </div>
   </div></div>
 
   <div class="cs-sec"><h3>07 · Patterns</h3><div>
-    <table class="stack"><thead><tr><th>Pattern</th><th>What I saw</th></tr></thead><tbody>
-      <tr><td><b>The value isn't concrete</b></td><td>All three wanted a plain list of what the gym has and what each membership includes.</td></tr>
-      <tr><td><b>The carousel works against people</b></td><td>Two of three tried to swipe it.</td></tr>
-      <tr><td><b>Broken or unclear buttons</b></td><td>“Come on in today”, “Location” and “Rexburg” didn't go where people expected.</td></tr>
-      <tr><td><b>People skim</b></td><td>Small text and long copy got skipped. Numbers held attention.</td></tr>
-      <tr><td><b>The photos need more people</b></td><td>Two photo sets felt like they were for one kind of person.</td></tr>
-      <tr><td><b>The emotional framing works</b></td><td>“Calm” and “How do you want to feel?” landed well, but need more visibility.</td></tr>
-    </tbody></table>
+    <div class="pat">
+      <div><span class="st">3 of 3</span><b>The value isn't concrete</b><p>All three wanted a plain list of what the gym has and what each membership includes.</p></div>
+      <div><span class="st">2 of 3</span><b>The carousel works against people</b><p>Two of three tried to swipe it.</p></div>
+      <div><span class="st">3 buttons</span><b>Broken or unclear buttons</b><p>“Come on in today”, “Location” and “Rexburg” didn't go where people expected.</p></div>
+      <div><span class="st">Skipped</span><b>People skim</b><p>Small text and long copy got skipped. Numbers held attention.</p></div>
+      <div><span class="st">2 photo sets</span><b>The photos need more people</b><p>Two photo sets felt like they were for one kind of person.</p></div>
+      <div><span class="st">Landed</span><b>The emotional framing works</b><p>“Calm” and “How do you want to feel?” landed well, but need more visibility.</p></div>
+    </div>
     <p>My predictions held for the theme, the carousel and small text. I was wrong about sign-up: testers stopped <em>before</em> it, because the value wasn't clear and the buttons were broken.</p>
     <div class="note"><b>A twist</b>The original site is plain about what the gym has and what it costs, and testers kept asking for exactly that. Version 2 needs both: the emotional framing <em>and</em> the concrete value.</div>
   </div></div>
@@ -455,7 +514,7 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
       <li><b>It's very iterative.</b> I wanted to fix everything between sessions.</li>
       <li><b>Keep testing until patterns show up.</b> For me, the <b>CTA buttons</b> and the <b>carousel</b> were the main problems.</li>
     </ul>
-    <div class="note"><b>My biggest insight</b>UX makes room for UI to matter. With so much friction, even a carefully reasoned visual design never got a chance to convert anyone.</div>
+    <blockquote class="pull"><span class="pl">My biggest insight</span>UX makes room for UI to matter.<small>With so much friction, even a carefully reasoned visual design never got a chance to convert anyone.</small></blockquote>
   </div></div>
 
   <div class="cs-sec"><h3>09 · What I'll change</h3><div>
@@ -497,6 +556,7 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
       <p>Each ad invites pause and reflection. The goal is not just to communicate a message but to open the door to a new narrative: that beauty is more thoughtful, more human and, ultimately, <b>limitless</b>.</p>
     </div>
   </div>
+  <div class="crs"><div><span class="n">Challenge</span><p>Beauty advertising focuses narrowly on physical appearance.</p></div><div><span class="n">Approach</span><p>Expressive line work paired with vibrant three-dimensional forms, made for Thrive Causemetics.</p></div><div><span class="n">Result</span><p>A campaign of posters, motion, social posts and in-the-world mockups where beauty is felt and experienced.</p></div></div>
   <div class="cs-sec"><h3>01 · Brand swatch</h3><div>
     <img class="fig" src="bm-type.jpg" alt="Type and imagery board: Commuter Sans and Montserrat specimens, black and white swatches, and photos of flowers, a circuit board, fruit and paintbrushes" loading="lazy">
     <p class="cap">Commuter Sans and Montserrat · black and white · collaged photography</p>
@@ -720,6 +780,12 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!ready)r
  bandHit.el=el||null;});
 Promise.all([document.fonts.load('700 100px "Instrument Sans"'),document.fonts.load('500 12px "Instrument Sans"')]).then(()=>{ready=true;drawAll();intro();markSwipe();if(document.querySelector('.view.on .xband'))xbSwipe();}).catch(()=>{prog=1;markP=1;ready=true;drawAll();});
 }
+</script>
+<script>
+document.documentElement.classList.add('js');
+{const els=document.querySelectorAll('.cs-sec>div,.crs,.proc,.pull,.tc,.card,.testers,.pat');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>{el.classList.add('rv');io.observe(el)});}
 </script>
 </body>
 </html>
