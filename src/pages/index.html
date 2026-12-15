@@ -7,7 +7,7 @@
 <title>Rachel Weiss · UX Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Nunito:wght@300;400;700;800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Nunito:wght@300;400;700;800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, clear, confident but humble; a type nerd who cares about people.
    IDEA: a type specimen sheet. Her name is measured like a typeface.
@@ -180,20 +180,19 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
 .down{animation:nudge 1.4s ease-in-out infinite}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes nudge{50%{transform:translateY(5px)}}
-/* ---- type system (Instrument Sans text, Instrument Serif display accents, per-project themes) ---- */
-:root{--serif:"Instrument Serif",Georgia,serif;--disp:"Instrument Sans",system-ui,sans-serif;--dw:700;--acc:var(--o);--acc-ink:#B84A0E;--tint:#FFF1E6}
+/* ---- type system (Instrument Sans text, per-project themes) ---- */
+:root{--disp:"Instrument Sans",system-ui,sans-serif;--dw:700;--acc:var(--o);--acc-ink:#B84A0E;--tint:#FFF1E6}
 body{font-feature-settings:"kern","liga","calt";text-rendering:optimizeLegibility;hanging-punctuation:first}
 .label,.ov dt,th,.note b,.stats span,.meta b{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px;font-weight:600}
 .stats b,.st{font-variant-numeric:tabular-nums}
 .intro>div{max-width:min(100%,19ch)}.intro .big{max-width:none;font-size:clamp(40px,7.2vw,100px);line-height:.98;letter-spacing:-.04em}
-.ser{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.02em;line-height:.8}
 .intro>div{max-width:none}.intro-sub{max-width:30ch;margin:26px auto 0;text-align:center;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--sub)}
-.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.015em;line-height:.98}
+.card h3{font-size:26px;line-height:1.1;letter-spacing:-.02em}
 .card .tags{display:none}
 .card .hook{font-size:17px}
 /* project themes */
 [data-view=case-bodifi]{--bg:#FAF8F3;--ink:#14080E;--acc:#3A86FF;--acc-ink:#1D5FD6;--tint:#E7EDF4;--g1:#3A86FF;--g2:#3A86FF;--disp:"Nunito",system-ui,sans-serif;--dw:800;--edge:#C9D3E0;--line:#E3E6EA;background:var(--bg)}
-[data-view=case-beautiful-minds]{--disp:"Montserrat",system-ui,sans-serif;--dw:800;--acc:#2A2622;--acc-ink:#2A2622;--tint:#F1EFEC}
+[data-view=case-beautiful-minds]{--disp:"Commuter Sans","Montserrat",system-ui,sans-serif;--dw:800;--acc:#2A2622;--acc-ink:#2A2622;--tint:#F1EFEC}
 [data-view=case-grandpa]{--acc:#C934A2;--acc-ink:#A8257F;--tint:#FBE9F5;--g1:#C934A2;--g2:#E05AB9}
 [data-view^=case-] .cs-title,[data-view^=case-] .cs-sec>h3,[data-view^=case-] .pull,[data-view^=case-] .crs .n,[data-view^=case-] .tester h4,[data-view^=case-] .pat .st,[data-view^=case-] .proc{font-family:var(--disp)}
 [data-view^=case-] .cs-title{font-weight:var(--dw);font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.04em;margin-top:8px}
@@ -236,7 +235,7 @@ body{font-feature-settings:"kern","liga","calt";text-rendering:optimizeLegibilit
 .tester{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .tester h4{margin:0;font-size:34px;line-height:1;font-weight:var(--dw);letter-spacing:-.02em}
 .tester ul{margin:0;padding-left:1.1em;font-size:15.5px}
-.tester blockquote{margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:23px;line-height:1.15;color:var(--acc-ink)}
+.tester blockquote{margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-weight:600;font-size:19px;line-height:1.25;color:var(--acc-ink)}
 .tester blockquote small{display:block;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
 .pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 22px}
 .pat>div{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
@@ -270,7 +269,7 @@ body{font-feature-settings:"kern","liga","calt";text-rendering:optimizeLegibilit
     <h1 class="sr">Rachel Weiss, UX designer</h1>
     <div class="spec"><canvas id="spec" role="img" aria-label="The name Rachel Weiss set as a type specimen, with cap height, x-height, baseline and descender lines and an orange gradient filling the x-height."></canvas></div>
     <div class="intro"><div>
-      <p class="big">Obsessed with <em class="ser">letters,</em> and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
+      <p class="big">Obsessed with letters, and <span class="mark">the&nbsp;people</span> reading&nbsp;them.</p>
       <p class="intro-sub">UX designer. I research, design and test, and I pick type on&nbsp;purpose.</p>
     </div></div>
   </div>
