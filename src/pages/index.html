@@ -65,7 +65,7 @@ p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:0;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
-.card:hover{border-color:var(--ink);box-shadow:0 10px 28px rgb(42 38 34 / .12)}
+.card:hover{border-color:var(--edge);box-shadow:0 10px 28px rgb(42 38 34 / .12)}
 .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-bottom:1px solid var(--edge);background:var(--bg)}
 .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:26px;line-height:1.1;letter-spacing:-.02em}
@@ -370,9 +370,9 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
   </div></div>
 
   <div class="cs-sec"><h3>02 · Research and define</h3><div>
-    <img class="fig" src="bodifi-whiteboard-research.jpg" alt="Whiteboard on mental health: gains, pains and jobs for people who go to the gym, and adjacent jobs people hire to feel better" loading="lazy">
-    <p class="cap">Whiteboarding the gains, pains and jobs of people who go to the gym, and what else they turn to for their mental health.</p>
-    <p>I mapped the <b>gains</b> of working out (a mental reset, endorphins, social benefit), the <b>pains</b> in the way (low motivation, social anxiety, comparison) and the <b>jobs</b> people want the gym to do (feel better, clear their mind, build structure). Then our class team separated facts from assumptions.</p>
+    <img class="fig" src="bodifi-whiteboard-research.jpg" alt="Whiteboard on mental health: jobs, pains and gains for people who go to the gym, and adjacent jobs people hire to feel better" loading="lazy">
+    <p class="cap">Whiteboarding the jobs, pains and gains of people who go to the gym, and what else they turn to for their mental health.</p>
+    <p>I mapped the <b>jobs</b> people want the gym to do (feel better, clear their mind, build structure), the <b>pains</b> in the way (low motivation, social anxiety, comparison) and the <b>gains</b> of working out (a mental reset, endorphins, social benefit). Then our class team separated facts from assumptions.</p>
     <table class="stack"><thead><tr><th>Facts</th><th>Assumptions</th></tr></thead><tbody>
       <tr><td>People experience stress</td><td>People go mainly for mental release</td></tr>
       <tr><td>Exercise helps with stress</td><td>They want the mental benefits more than the physical ones</td></tr>
@@ -397,14 +397,14 @@ figure.vfig{--g:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0
     <p>I built version 1 in Figma Make, with a reason behind every choice. Some held up. Some didn't.</p>
     <figure class="vfig"><p class="cap">Lead with a feeling, not equipment.</p><img class="fig" src="bodifi-v1-1-hero.jpg" alt="Hero section of version 1 with my design notes in the margins" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">“How do you want to feel?” groups the gym by feeling, not workout.</p><img class="fig" src="bodifi-v1-clean-2-how-do-you-want-to-feel.jpg" alt="How do you want to feel: four cards, Recharged, Calm, Clear-headed and Connected" loading="lazy"></figure>
-    <figure class="vfig"><p class="cap">The amenities carousel. I meant it to feel gentle. Testing proved me wrong.</p><img class="fig" src="bodifi-v1-3-amenities-carousel.jpg" alt="The Move, then restore amenities carousel with my design notes in the margins" loading="lazy"></figure>
+    <figure class="vfig"><p class="cap">The amenities carousel. The wording focuses on recovery and restoring, to sit in the middle between “gym bro” and mental health only. Green is grounding, and I meant the carousel to keep things moving gently. Testing proved me wrong.</p><img class="fig" src="bodifi-v1-3-amenities-carousel.jpg" alt="The Move, then restore amenities carousel with my design notes in the margins" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">Plain sans-serif for the research, to separate it from the brand voice.</p><img class="fig" src="bodifi-v1-clean-4-science.jpg" alt="The It's science section with a statistic and a bar chart" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">These member quotes are placeholders, not real members.</p><img class="fig" src="bodifi-v1-clean-6-testimonials.jpg" alt="Three placeholder member quotes under the heading A little more like yourself" loading="lazy"></figure>
     <figure class="vfig"><p class="cap">The membership cards described feelings more than what you get.</p><img class="fig" src="bodifi-v1-clean-7-memberships.jpg" alt="Three membership cards: Move, Move Up and Move plus restore" loading="lazy"></figure>
   </div></div>
 
   <div class="cs-sec"><h3>05 · How I tested</h3><div>
-    <p>With help from my mentor, Brother Memmott, I defined the <b>job to be done</b> (can someone see what's offered and get started?) and gave testers a scenario and a task, with no instructions.</p>
+    <p>With help from my faculty mentor, Brian Memmott, I defined the <b>job to be done</b> (can someone see what's offered and get started?) and gave testers a scenario and a task, with no instructions.</p>
     <div class="note"><b>The scenario</b>You've been feeling run down and anxious. A friend says working out helps, and you wonder if a gym could be part of caring for your mental health. You land on Bodifi's website to see if it could be a fit.</div>
     <p><b>Task:</b> find out whether Bodifi supports mental wellbeing, and how you'd start with a first visit or trial.</p>
     <p>I ran think-aloud sessions with three people, watching whether they found the mental health content, whether the language felt welcoming, whether they could find sign-up, and where they hesitated.</p>
@@ -631,8 +631,8 @@ function drawSpec(){
  const cap=c.measureText('H').actualBoundingBoxAscent,xh=c.measureText('x').actualBoundingBoxAscent,desc=c.measureText('g').actualBoundingBoxDescent;
  rows.forEach((t,i)=>{
   const base=Math.round(padT+i*rowH+cap),xy=base-xh,cy=base-cap,dy=base+desc;
-  (cv._bands=i?cv._bands:[]).push([xy,base]);
-  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);const ex=c.measureText(t).actualBoundingBoxRight;c.fillStyle=grad(c,0,ex);c.fillRect(bx,xy,(ex-bx)*prog,xh);
+  (cv._bands=i?cv._bands:[]).push([xy,dy]);
+  const bx=Math.max(0,-c.measureText(t[0]).actualBoundingBoxLeft);const ex=c.measureText(t).actualBoundingBoxRight;c.fillStyle=grad(c,0,ex);c.fillRect(bx,xy,(ex-bx)*prog,dy-xy);
   hline(c,cy,W,[2,5],.7,'#CFC7BD');hline(c,xy,W,[5,5],.7,'#BDB4AA');hline(c,base,W,[],.8,'#BDB4AA');hline(c,dy,W,[2,5],.7,'#CFC7BD');
   c.font='700 '+fs+'px "Instrument Sans"';c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.fillText(t,0,base);
   if(wide){c.font='300 8px "Instrument Sans"';c.textAlign='right';c.textBaseline='bottom';
@@ -646,11 +646,11 @@ function drawRwOne(cv){
  {
  const H=parseInt(cv.dataset.h)||34,fs=Math.round(H*.88),d=window.devicePixelRatio||1;
  const mc=document.createElement('canvas').getContext('2d');mc.font='700 '+fs+'px "Instrument Sans"';
- const tw=Math.ceil(mc.measureText('Rw').width)+2,xh=mc.measureText('x').actualBoundingBoxAscent,cap=mc.measureText('R').actualBoundingBoxAscent;
+ const tw=Math.ceil(mc.measureText('Rw').width)+2,xh=mc.measureText('x').actualBoundingBoxAscent,cap=mc.measureText('R').actualBoundingBoxAscent,dsc=mc.measureText('p').actualBoundingBoxDescent;
  cv.width=tw*d;cv.height=H*d;cv.style.width=tw+'px';cv.style.height=H+'px';
  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,tw,H);c.font=mc.font;
  const base=Math.round(H/2+cap/2);
- cv._band=[base-xh,base];const x0=Math.max(0,1-mc.measureText('R').actualBoundingBoxLeft);c.fillStyle=grad(c,0,tw);c.fillRect(x0,base-xh,(tw-x0)*(cv._p??1),xh);
+ cv._band=[base-xh,base+dsc];const x0=Math.max(0,1-mc.measureText('R').actualBoundingBoxLeft);c.fillStyle=grad(c,0,tw);c.fillRect(x0,base-xh,(tw-x0)*(cv._p??1),xh+dsc);
  c.fillStyle=css('--ink');c.textBaseline='alphabetic';c.fillText('Rw',1,base);}
 }
 function swipeCv(cv,draw,D=900){if(reduce||!ready||(cv._p??1)<1)return;cancelAnimationFrame(cv._a);cv._p=0;draw(cv);const t0=performance.now();const st=now=>{const t=Math.min(1,(now-t0)/D);cv._p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;draw(cv);if(t<1)cv._a=requestAnimationFrame(st);};cv._a=requestAnimationFrame(st);}
